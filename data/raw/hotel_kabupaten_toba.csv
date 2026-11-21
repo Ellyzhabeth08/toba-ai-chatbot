@@ -1,0 +1,30 @@
+﻿No;Nama Hotel;Jenis;Bintang/Kelas;Kecamatan;Lokasi/Alamat;Latitude;Longitude;Dekat Objek Wisata;Harga Traveloka (Rp/malam);Harga Expedia/Hotels.com (Rp/malam);Harga penginapan.co.id (Rp/malam);Skor Ulasan (skala 10);Catatan;Sumber
+1;Balige Beach Hotel;Hotel;4;Balige;Balige;;;;395000;;;9,1;;H1
+2;Sapadia Hotel Balige;Hotel;2;Balige;Balige;;;;695000;;;9,2;;H1
+3;Labersa Hotel & Convention Center Toba;Hotel;2;Balige;Jalan Raya Pematangsiantar Balige;;;;851000;1122000;;8,6;"Expedia mencatat kelas 2.5; harga Expedia untuk 10-11 Nov 2026, belum termasuk pajak";"H1; H2"
+4;Purnama Balige Hotel;Hotel;3;Balige;Balige;;;;450000;;;8,9;;H1
+5;Gemma Hotel Balige;Hotel;4;Balige;Balige;;;;624000;;;9,4;;H1
+6;Nabasa Hotel Balige;Hotel;1;Balige;Balige;;;;350000;;;8,2;;H1
+7;Mutiara Balige Hotel;Hotel;2;Balige;Balige;;;;305000;;;8,3;;H1
+8;Damar Toba;Tidak dirinci;;Balige;Balige;;;;943000;;;9,4;;H1
+9;Vany Villa Balige;Villa;3;Balige;Balige;;;;774000;;;9,0;;H1
+10;Lago Hotel and Resto;Hotel;2;Balige;Balige;;;;380000;;;8,9;;H1
+11;Sapadia Villa Lumban Silintong;Villa;;Balige;Lumban Silintong;;;Pantai Lumban Silintong (dari nama lokasi);664000;;;9,1;;H1
+12;RAP Hotel Balige;Hotel;;Balige;Balige;;;;304000;;;8,6;;H1
+13;RedDoorz near Pantai Lumban Bul Bul;Hotel;3;Balige;Balige;;;Pantai Lumban Bulbul (dari nama properti);328000;;;8,5;;H1
+14;Sapadia Villa Balige 2;Villa;;Balige;Balige;;;;896000;;;;;H1
+15;Hotel O Balige City Near Tugu Juara Monang;Hotel;2;Balige;Balige;;;;75000;72000;;8,2;Harga Expedia untuk 16-17 Nov 2026;"H1; H2"
+16;Ompu Herti Hotel;Hotel;2;Balige;Balige;;;;400000;;;8,3;;H1
+17;Sapadia Villa Balige;Villa;;Balige;Balige;;;;287000;;;7,9;;H1
+18;Hotel Baritaland;Hotel;;Balige;Balige;;;;498000;;;;;H1
+19;Casa Toba House near Pantai Bul-Bul;Guest house;;Balige;Balige;;;Pantai Lumban Bulbul (dari nama properti);650000;;;9,5;;H1
+20;Sapadia Villa Balige 1;Villa;;Balige;Balige;;;;315000;;;;;H1
+21;Hotel O Karisma Residence (OYO 90645 Karisma Residence);Hotel;;Balige;Jl. S. M. Raja Balige;;;;251000;;270026;7,7;"Rp 270.026 (Agoda) dan Rp 487.264 (Booking.com) di penginapan.co.id; dianggap properti yang sama dengan Hotel O Karisma Residence - perlu verifikasi";"H1; H2; H3"
+22;Pudan Residence Balige By Helocus;Hotel;2;Balige;Balige;;;;;;145455;7,9;"Harga dari Booking.com via penginapan.co.id; tanggal harga tidak jelas";"H1; H3"
+23;Grand Toba Hotel;Hotel;;Balige;Balige;;;;;;386364;;"Lokasi menurut halaman agregator Balige - perlu verifikasi; skor 5.2 dari 1 ulasan (platform berbeda)";H3
+24;Grand Maju Hotel;Hotel;;Balige;Balige;;;;;;272727;;"Lokasi menurut halaman agregator Balige - perlu verifikasi; harga Booking.com";H3
+25;Hotel Toba Shanda By Helocus;Hotel;;Balige;Balige;;;;;;129545;;"Lokasi menurut halaman agregator Balige - perlu verifikasi; harga Booking.com";H3
+26;Hotel Sumatera Balige;Hotel;3;Balige;Balige;;;;;;;;Tidak ada harga di sumber;H2
+27;Hotel O Adela;Hotel;;Laguboti;Jl. Laguboti Lambow, Sibarani Nasampulu;;;;;;;;"Kecamatan diperkirakan dari nama jalan; tidak ada harga di sumber";H2
+28;Hotel O Tasya Homestay (OYO 93941);Homestay;2;Porsea;Patane III;2,44537;99,15525;5 menit berkendara ke Danau Toba (sumber);;;;;"Koordinat dari peta di halaman Hotels.com (perkiraan); tidak ada harga";H4
+29;Bobocabin Signature Toba;Tidak dirinci;2;Ajibata;Ajibata;;;;;724000;;;Harga Expedia/Hotels.com untuk 10-11 Nov 2026;H2

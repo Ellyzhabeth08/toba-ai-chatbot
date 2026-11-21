@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+jinja2
+httpx
+python-dotenv
+pydantic
+sentence-transformers
+numpy
+pandas

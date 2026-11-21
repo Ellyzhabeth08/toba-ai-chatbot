@@ -1,0 +1,1610 @@
+
+/* =========================================
+   1. RESET DAN PENGATURAN DASAR
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green-dark: #071f17;
+    --green-main: #0d3023;
+    --green-light: #174b37;
+    --green-accent: #16865f;
+    --gold: #c7a45b;
+    --gold-light: #f0d78f;
+    --background: #f4f7fa;
+    --text-dark: #172b25;
+    --text-muted: #8b9891;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text-dark);
+    min-width: 320px;
+}
+
+button,
+textarea,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =========================================
+   2. LAYOUT UTAMA
+========================================= */
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================
+   3. NAVBAR
+========================================= */
+
+.navbar {
+    min-height: 106px;
+    padding: 12px 2.5%;
+    background: var(--green-dark);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: rgba(199,164,91,0.14);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.brand-text h2 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand-text p {
+    color: #b8c6bf;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.brand-text small {
+    color: #91a59a;
+    font-size: 10px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    flex-wrap: nowrap;
+}
+
+.nav-item {
+    background: transparent;
+    color: #d0d9d3;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    max-width: none;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    color: var(--gold-light);
+    background: rgba(255,255,255,0.07);
+}
+
+.nav-item.active {
+    background: var(--gold);
+    color: var(--green-dark);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.engine-status {
+    border: 1px solid #29483b;
+    background: #102a20;
+    color: #d0ddd5;
+    border-radius: 30px;
+    padding: 8px 13px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.engine-status span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #20c997;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.quick-access {
+    background: var(--gold);
+    border: none;
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: bold;
+    padding: 10px 13px;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   4. HERO SECTION
+========================================= */
+
+#chat-view {
+    width: 100%;
+}
+
+.hero {
+    min-height: 740px;
+    padding: 65px 25px 95px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(23, 91, 60, 0.45),
+            transparent 70%
+        ),
+        linear-gradient(
+            115deg,
+            #092419,
+            #0c3021 55%,
+            #082117
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1050px;
+}
+
+.hero-location {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin: 0 auto 30px;
+}
+
+.hero-location span {
+    width: 80px;
+    height: 1px;
+    background: #8d773e;
+}
+
+.hero h1 {
+    max-width: 1100px;
+    margin: 0 auto 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3.5vw, 48px);
+    line-height: 1.15;
+    font-weight: bold;
+    letter-spacing: -1.2px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #b9c8c0;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+
+/* =========================================
+   5. FORM PERTANYAAN
+========================================= */
+
+.question-panel {
+    width: 100%;
+    max-width: 770px;
+    margin: 38px auto 0;
+    padding: 11px;
+    background: white;
+    border-radius: 17px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+.question-panel form {
+    display: grid;
+    grid-template-columns: 185px 1px minmax(0, 1fr) 186px;
+    align-items: center;
+    gap: 10px;
+}
+
+.question-panel select {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: white;
+    color: #25352e;
+    font-size: 13px;
+    padding: 17px 13px;
+    min-width: 0;
+}
+
+.question-divider {
+    height: 65px;
+    background: #e3e8e5;
+}
+
+.question-panel textarea {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 12px 5px;
+    color: #26382f;
+    font-size: 14px;
+    line-height: 1.6;
+    background: white;
+}
+
+.question-panel textarea::placeholder {
+    color: #77818e;
+    font-style: italic;
+}
+
+.question-panel textarea:focus {
+    box-shadow: none;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#send-button {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--green-dark);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+#send-button:hover {
+    background: #15563c;
+    transform: translateY(-1px);
+}
+
+#send-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#send-button span {
+    font-size: 20px;
+    vertical-align: -2px;
+    margin-right: 5px;
+}
+
+
+/* =========================================
+   6. KUERI CEPAT
+========================================= */
+
+.quick-queries {
+    max-width: 800px;
+    margin: 28px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+}
+
+.quick-label {
+    color: var(--gold-light);
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.query-chip {
+    background: rgba(255,255,255,0.09);
+    color: #e3eae5;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 25px;
+    padding: 8px 13px;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.query-chip:hover {
+    background: var(--gold);
+    color: var(--green-dark);
+    border-color: var(--gold);
+}
+
+
+/* =========================================
+   7. HASIL MODEL
+========================================= */
+
+#results-section {
+    max-width: 1200px;
+    width: 92%;
+    margin: 50px auto;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: #b78c43;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--green-dark);
+    font-size: 29px;
+}
+
+.results-description {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.model-card {
+    min-width: 0;
+    background: white;
+    padding: 23px;
+    border: 1px solid #dfe8e2;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    overflow-wrap: anywhere;
+}
+
+.model-card h3 {
+    color: var(--green-dark);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.model-answer {
+    color: #34473d;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.model-card small {
+    display: block;
+    color: #89978e;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   8. DASHBOARD
+========================================= */
+
+#dashboard-view {
+    width: 92%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-heading h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+}
+
+.dashboard-heading > div > p:last-child {
+    color: #77877e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.location-label {
+    background: #e1eee7;
+    color: #286247;
+    border-radius: 30px;
+    padding: 10px 15px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #e0e8e2;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.stat-card p {
+    color: #829087;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: var(--green-main);
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.stat-card small {
+    color: #98a39c;
+    font-size: 11px;
+}
+
+.comparison-panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e0e8e2;
+    border-radius: 14px;
+}
+
+.panel-heading {
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    color: var(--green-dark);
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.panel-heading p {
+    color: #8b9891;
+    font-size: 12px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    font-size: 12px;
+}
+
+.comparison-table th {
+    background: #f1f6f3;
+    color: #385548;
+    text-align: left;
+    padding: 15px;
+}
+
+.comparison-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #e8eee9;
+}
+
+.empty-data {
+    text-align: center;
+    color: #94a097;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   9. FOOTER
+========================================= */
+
+.site-footer {
+    width: 100%;
+    background: var(--green-dark);
+    color: white;
+    padding: 30px 2.5%;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.footer-content h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.footer-content p {
+    max-width: 700px;
+    color: #aabbb1;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.footer-content small {
+    color: var(--gold-light);
+    font-size: 10px;
+}
+
+.footer-information {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 380px;
+}
+
+.footer-information span {
+    padding: 7px 10px;
+    background: #19382a;
+    border-radius: 5px;
+    color: #d3ddd6;
+    font-size: 10px;
+}
+
+.footer-information span:last-of-type {
+    color: var(--gold-light);
+}
+
+.footer-information small {
+    width: 100%;
+    text-align: right;
+    color: #8b9c91;
+}
+
+
+/* =========================================
+   10. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 3%;
+    }
+
+    .navigation {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .navbar-actions {
+        margin-left: auto;
+    }
+
+    .hero {
+        min-height: 650px;
+        padding: 55px 25px 65px;
+    }
+}
+
+
+/* =========================================
+   11. RESPONSIVE HP
+========================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .brand-text h2 {
+        font-size: 14px;
+    }
+
+    .navbar-actions {
+        width: 100%;
+        margin: 0;
+        justify-content: space-between;
+    }
+
+    .navigation {
+        gap: 5px;
+    }
+
+    .nav-item {
+        flex: 1 1 40%;
+        max-width: none;
+        padding: 9px 7px;
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 55px 18px 70px;
+    }
+
+    .hero-location {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        gap: 7px;
+    }
+
+    .hero-location span {
+        width: 25px;
+    }
+
+    .hero h1 {
+        font-size: clamp(31px, 8vw, 43px);
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .question-panel {
+        margin-top: 28px;
+        padding: 15px;
+        border-radius: 13px;
+    }
+
+    .question-panel form {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .question-panel select {
+        padding: 12px;
+        border-bottom: 1px solid #e6ebe7;
+    }
+
+    .question-divider {
+        display: none;
+    }
+
+    .question-panel textarea {
+        min-height: 85px;
+        padding: 12px;
+    }
+
+    #send-button {
+        min-height: 46px;
+    }
+
+    .quick-queries {
+        margin-top: 22px;
+        gap: 7px;
+    }
+
+    .quick-label {
+        width: 100%;
+    }
+
+    .query-chip {
+        font-size: 10px;
+    }
+
+    .model-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 27px;
+    }
+
+    .comparison-panel {
+        padding: 15px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-information {
+        justify-content: flex-start;
+    }
+
+    .footer-information small {
+        text-align: left;
+    }
+
+}
+
+
+
+
+/* =========================================
+   12. DASHBOARD EVALUASI GROUND TRUTH
+========================================= */
+
+#dashboard-view {
+    width: 100%;
+    min-height: 100vh;
+    background: #f2f5f8;
+    color: #24372e;
+}
+
+/* HEADER DASHBOARD */
+
+.dashboard-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(201, 169, 94, 0.16), transparent 30%),
+        linear-gradient(120deg, #071f17 0%, #103d2c 60%, #174b37 100%);
+    color: #fff;
+    padding: 55px 4% 60px;
+}
+
+.dashboard-hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(224, 194, 125, 0.16);
+    border-radius: 50%;
+    right: 7%;
+    bottom: -190px;
+    box-shadow:
+        0 0 0 25px rgba(224, 194, 125, 0.035),
+        0 0 0 50px rgba(224, 194, 125, 0.025);
+}
+
+.dashboard-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1380px;
+    margin: auto;
+}
+
+.dashboard-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.dashboard-badges span {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(230, 203, 143, 0.25);
+    color: #e7d29c;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.dashboard-hero h1 {
+    max-width: 850px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3.2vw, 43px);
+    line-height: 1.22;
+    margin-bottom: 17px;
+}
+
+.dashboard-hero p {
+    max-width: 750px;
+    color: #c3d2ca;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* AREA KONTEN */
+
+.dashboard-content {
+    width: 92%;
+    max-width: 1380px;
+    margin: 35px auto 55px;
+}
+
+.tested-question,
+.chart-panel,
+.ground-truth-section,
+.dashboard-history {
+    background: #fff;
+    border: 1px solid #e3eae5;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(24, 55, 39, 0.045);
+    margin-bottom: 25px;
+}
+
+/* PERTANYAAN UJI */
+
+.tested-question {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px 25px;
+    border-left: 4px solid #c5a45d;
+}
+
+.tested-question-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9f3ed;
+    color: #176b4b;
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+.tested-question-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tested-question-content small {
+    color: #28704f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.tested-question-content p {
+    color: #2e4036;
+    font-size: 14px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.7;
+    margin-top: 7px;
+}
+
+.tested-question-meta {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.tested-question-meta span {
+    display: inline-block;
+    background: #edf2f6;
+    color: #526b7b;
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.tested-question-meta small {
+    display: block;
+    color: #89958e;
+    font-size: 9px;
+    margin-top: 8px;
+}
+
+/* BAGIAN 1: EVALUASI MODEL */
+
+.evaluation-section {
+    margin-bottom: 28px;
+    padding: 27px;
+    background: #fff;
+    border: 1px solid #e3eae5;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(24, 55, 39, 0.045);
+}
+
+.evaluation-heading {
+    margin-bottom: 22px;
+}
+
+.evaluation-heading h2 {
+    color: #20392c;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.evaluation-heading p {
+    color: #839087;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.model-evaluation-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.evaluation-card {
+    position: relative;
+    min-width: 0;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e1e9e3;
+    border-top: 4px solid #42b98d;
+    border-radius: 13px;
+    padding: 19px;
+    box-shadow: 0 4px 13px rgba(0, 0, 0, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.evaluation-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(0, 0, 0, 0.07);
+}
+
+.llama-card {
+    border-top-color: #38ad83;
+}
+
+.qwen-card {
+    border-top-color: #c5a45d;
+}
+
+.ministral-card {
+    border-top-color: #e5a83f;
+}
+
+.gemma-card {
+    border-top-color: #dc7777;
+}
+
+.evaluation-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.model-name {
+    color: #263b30;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.model-score {
+    color: #17845c;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.evaluation-card > small {
+    color: #89958d;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.model-status {
+    display: inline-block;
+    width: fit-content;
+    background: #fff5df;
+    color: #a17a2d;
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 9px;
+    font-weight: 750;
+    margin: 18px 0 12px;
+}
+
+.model-answer-preview {
+    flex: 1;
+    background: #f3f7f5;
+    border: 1px solid #e8efea;
+    border-radius: 9px;
+    padding: 13px;
+    color: #65746b;
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+.model-card-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    border-top: 1px solid #edf0ed;
+    padding-top: 12px;
+    margin-top: 15px;
+    color: #8a968e;
+    font-size: 9px;
+}
+
+/* BAGIAN 2: GRAFIK */
+
+.chart-panel {
+    padding: 27px;
+}
+
+.chart-heading,
+.ground-truth-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 19px;
+    border-bottom: 1px solid #e9eeea;
+}
+
+.chart-heading h2,
+.ground-truth-heading h2 {
+    color: #24392e;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.chart-heading p,
+.ground-truth-heading p {
+    color: #87948c;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.chart-legend {
+    color: #75867b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.chart-placeholder {
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        linear-gradient(#f1f5f2 1px, transparent 1px),
+        linear-gradient(90deg, #f1f5f2 1px, transparent 1px);
+    background-size: 35px 35px;
+    background-color: #fbfdfb;
+    border: 1px solid #edf1ed;
+    border-radius: 11px;
+    margin: 20px 0;
+    padding: 30px;
+    color: #849188;
+    font-size: 12px;
+}
+
+.evaluation-conclusion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #edf6f0;
+    border: 1px solid #d5e9da;
+    border-radius: 11px;
+    padding: 17px;
+}
+
+.conclusion-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #176b4b;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.evaluation-conclusion strong {
+    color: #28523b;
+    font-size: 12px;
+}
+
+.evaluation-conclusion p {
+    color: #718779;
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 6px;
+}
+
+/* BAGIAN 3: GROUND TRUTH */
+
+.ground-truth-section {
+    padding: 27px;
+}
+
+.dataset-status {
+    flex-shrink: 0;
+    background: #e5f4e9;
+    color: #268052;
+    border: 1px solid #d1e9d8;
+    border-radius: 30px;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.ground-truth-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    padding-top: 21px;
+}
+
+.ground-truth-empty {
+    grid-column: 1 / -1;
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #f5f8fa;
+    border: 1px dashed #d5e0e5;
+    border-radius: 11px;
+    padding: 25px;
+    color: #84928b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* RINGKASAN RIWAYAT */
+
+.dashboard-history {
+    padding: 27px;
+}
+
+.dashboard-history .panel-heading h2 {
+    color: #263b30;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.dashboard-history .panel-heading p {
+    color: #87948c;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.dashboard-history .dashboard-grid {
+    margin-top: 20px;
+    gap: 15px;
+}
+
+.dashboard-history .stat-card {
+    background: #f8faf8;
+    border: 1px solid #e4ebe5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.dashboard-history .stat-card p {
+    color: #819087;
+    font-size: 11px;
+}
+
+.dashboard-history .stat-card h2 {
+    color: #176b4b;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.dashboard-history .stat-card small {
+    color: #98a39c;
+    font-size: 10px;
+}
+
+.dashboard-history .table-container {
+    margin-top: 22px;
+    overflow-x: auto;
+}
+
+.dashboard-history .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard-history .comparison-table th {
+    background: #edf4ef;
+    color: #345341;
+    padding: 13px 15px;
+    font-size: 11px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.dashboard-history .comparison-table td {
+    color: #718077;
+    border-bottom: 1px solid #e9eeea;
+    padding: 15px;
+    font-size: 11px;
+}
+
+.dashboard-history .empty-data {
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* CTA PENGUJIAN ULANG */
+
+.dashboard-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(197, 164, 93, 0.13), transparent 35%),
+        linear-gradient(110deg, #071f17, #103d2c);
+    color: #fff;
+    border-radius: 15px;
+    padding: 27px 30px;
+    margin-bottom: 30px;
+}
+
+.dashboard-cta h3 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.dashboard-cta p {
+    color: #b7c9bf;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.dashboard-cta button {
+    flex-shrink: 0;
+    background: #d6b66d;
+    color: #183728;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 19px;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.dashboard-cta button:hover {
+    background: #e8ca83;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1050px) {
+    .model-evaluation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ground-truth-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 650px) {
+    .dashboard-hero {
+        padding: 38px 22px 42px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 27px;
+    }
+
+    .dashboard-content {
+        width: 92%;
+        margin-top: 20px;
+    }
+
+    .tested-question {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .tested-question-meta {
+        width: 100%;
+        text-align: left;
+        padding-left: 65px;
+    }
+
+    .evaluation-section {
+        padding: 19px 15px;
+    }
+
+    .evaluation-heading h2 {
+        font-size: 16px;
+    }
+
+    .model-evaluation-grid,
+    .ground-truth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-panel,
+    .ground-truth-section,
+    .dashboard-history {
+        padding: 18px;
+    }
+
+    .chart-heading,
+    .ground-truth-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .chart-legend {
+        white-space: normal;
+    }
+
+    .dashboard-cta {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .dashboard-cta button {
+        width: 100%;
+    }
+
+    .dashboard-history .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* WAKTU PEMROSESAN MODEL */
+.model-duration {
+    text-align: right;
+    font-weight: 700;
+    font-size: 13px;
+    color: #315b46;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #e5eae6;
+}
+
+
+/* =========================================
+   TABEL EKSPLORASI DATASET GROUND TRUTH
+========================================= */
+
+.dataset-explorer {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.dataset-filter {
+    margin-bottom: 20px;
+}
+
+.dataset-filter label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 700;
+    color: #294b3b;
+}
+
+.dataset-filter select {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 15px;
+    border: 1px solid #d5dfd8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #294b3b;
+    font-size: 14px;
+    outline: none;
+}
+
+.dataset-filter select:focus {
+    border-color: #477b5d;
+}
+
+.dataset-summary {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dataset-summary-card {
+    flex: 1;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e2eae4;
+    border-radius: 12px;
+}
+
+.dataset-summary-card small {
+    color: #718078;
+    font-size: 13px;
+}
+
+.dataset-summary-card h3 {
+    margin-top: 8px;
+    color: #315b46;
+    font-size: 25px;
+}
+
+.dataset-table-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 600px;
+    border: 1px solid #e1e8e2;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+#ground-truth-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+#ground-truth-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 14px 16px;
+    background: #315b46;
+    color: #ffffff;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#ground-truth-table td {
+    padding: 13px 16px;
+    color: #46554c;
+    border-bottom: 1px solid #edf1ed;
+    vertical-align: top;
+    line-height: 1.6;
+}
+
+#ground-truth-table tbody tr:nth-child(even) {
+    background: #f6f9f6;
+}
+
+#ground-truth-table tbody tr:hover {
+    background: #edf5ef;
+}
+
+#ground-truth-table td:last-child {
+    color: #52745e;
+    font-size: 12px;
+}

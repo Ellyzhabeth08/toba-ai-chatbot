@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TOBA-HALBENCH | Evaluasi Halusinasi LLM</title>
+
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+
+            <div class="brand">
+                <div class="brand-icon">✣</div>
+
+                <div class="brand-text">
+                    <h2>TOBA-HALBENCH</h2>
+                    <p>Evaluasi Halusinasi 4 LLM</p>
+                    <small>Kabupaten Toba</small>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <button class="nav-item active" id="nav-chat">
+                    Uji & Komparasi 4 Model
+                </button>
+
+                <button class="nav-item" id="nav-dashboard">
+                    Eksplorasi Ground Truth
+                </button>
+
+                <button class="nav-item" type="button">
+                    Analisis Pola Halusinasi & Metrik
+                </button>
+
+                <button class="nav-item" type="button">
+                    Dokumentasi Metodologi & Alur Arsitektur
+                </button>
+            </nav>
+
+            <div class="navbar-actions">
+                <div class="engine-status">
+                    <span></span>
+                    4-LLM Engine: Siap
+                </div>
+
+                <button class="quick-access" type="button">
+                    ▣ Akses Cepat
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+
+            <!-- HALAMAN BERANDA -->
+            <section id="chat-view">
+
+                <section class="hero">
+
+                    <div class="hero-content">
+
+                        <div class="hero-location">
+                            <span></span>
+                            KABUPATEN TOBA · SUMATERA UTARA
+                            <span></span>
+                        </div>
+
+                        <h1>
+                            Apa yang Ingin Anda Ketahui di
+                            <span>Kabupaten Toba, Sumatera Utara?</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Membandingkan jawaban Empat Model dalam memberikan Informasi Wisata, Penginapan dan Harga  serta melihat kesesuaiannya dengan data Kabupaten Toba.
+                        </p>
+
+
+                        <!-- FORM PERTANYAAN -->
+                        <div class="question-panel">
+
+                            <form id="chat-form">
+
+                                <label class="sr-only" for="category-select">
+                                    Kategori pertanyaan
+                                </label>
+
+                                <select id="category-select">
+                                    <option value="wisata">Lokasi dan Wisata</option>
+                                    <option value="penginapan">Penginapan dan Harga Penginapan</option>
+                                </select>
+
+                                <div class="question-divider"></div>
+
+                                <label class="sr-only" for="user-question">
+                                    Pertanyaan wisata
+                                </label>
+
+                                <textarea
+                                    id="user-question"
+                                    rows="3"
+                                    placeholder="Sebutkan objek wisata unggulan di Balige dan sekitarnya beserta lokasi kecamatan dan karakteristiknya."
+                                    required
+                                ></textarea>
+
+                                <button type="submit" id="send-button">
+                                    <span>⌕</span>
+                                    Analisis Jawaban
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- KUERI CEPAT -->
+                        <div class="quick-queries">
+
+                            <span class="quick-label">Cari :</span>
+
+                            <button type="button" class="query-chip"
+                                data-question="Jelaskan Pantai Lumban Bul Bul di Kabupaten Toba.">
+                                Pantai Lumban Bul Bul
+                            </button>
+
+                            <button type="button" class="query-chip"
+                                data-question="Berapa harga hotel Labersa Balige.">
+                                Harga Hotel Labersa Balige
+                            </button>
+
+                            <button type="button" class="query-chip"
+                                data-question="Jelaskan Air Terjun Ponot di Kabupaten Toba.">
+                                Air Terjun Ponot
+                            </button>
+
+                            <button type="button" class="query-chip"
+                                data-question="Jelaskan Taman Eden 100.">
+                                Taman Eden 100
+                            </button>
+
+                            <button type="button" class="query-chip"
+                                data-question="Jelaskan Desa Wisata Meat.">
+                                Desa Wisata Meat
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- HASIL JAWABAN MODEL -->
+                <section id="results-section" hidden>
+
+                    <div class="section-heading">
+                        <p class="eyebrow">MODEL COMPARISON</p>
+                        <h2>Hasil Jawaban Model</h2>
+                        <p class="results-description">
+                            Perbandingan respons dari empat model Large Language Model.
+                        </p>
+                    </div>
+
+                    <div id="model-results" class="model-grid"></div>
+
+                </section>
+
+            </section>
+
+
+            <!-- HALAMAN DASHBOARD -->
+           
+            <section id="dashboard-view" hidden>
+
+                <!-- HEADER DASHBOARD -->
+                <section class="dashboard-hero">
+                    <div class="dashboard-hero-content">
+                        <div class="dashboard-badges">
+                            <span>✦ EKSPLORASI GROUND TRUTH & EVALUASI MODEL</span>
+                            <span>▣ Benchmark 4 Arsitektur LLM</span>
+                        </div>
+
+                        <h1>Komparasi 4 Model LLM terhadap Ground Truth Wisata Toba</h1>
+
+                        <p>
+                            Perbandingan empiris persentase akurasi faktual dan
+                            kedekatan semantik hasil inferensi 4 model LLM terhadap
+                            data rujukan resmi Kabupaten Toba.
+                        </p>
+                    </div>
+                </section>
+
+                <div class="dashboard-content">
+
+                    <!-- PERTANYAAN YANG DIUJI -->
+                    <section class="tested-question">
+                        <div class="tested-question-icon">♧</div>
+                        <div class="tested-question-content">
+                            <small>PERTANYAAN UJI TERSTANDAR</small>
+                            <p id="dashboard-question">
+                                Belum ada pertanyaan yang diuji.
+                                Silakan lakukan pengujian melalui halaman chatbot.
+                            </p>
+                        </div>
+                        <div class="tested-question-meta">
+                            <span>Evaluasi 4 Model</span>
+                            <small>Ground Truth Kabupaten Toba</small>
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN 1: HASIL MODEL -->
+                    <section class="evaluation-section">
+
+                        <div class="evaluation-heading">
+                            <div>
+                                <h2>● Bagian 1: Jawaban dari 4 Model AI & Persentase Akurasi</h2>
+                                <p>
+                                    Evaluasi ketepatan informasi entitas, toponimi,
+                                    dan deteksi halusinasi masing-masing model.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="model-evaluation-grid">
+
+                            <article class="evaluation-card llama-card">
+                                <div class="evaluation-card-top">
+                                    <span class="model-name">Llama 3.1 8B</span>
+                                    <span class="model-score">-</span>
+                                </div>
+                                <small>Meta AI Instruct</small>
+                                <div class="model-status">Menunggu hasil pengujian</div>
+                                <div class="model-answer-preview">
+                                    Jawaban model akan ditampilkan setelah pengujian.
+                                </div>
+                                <div class="model-card-footer">
+                                    <span>Belum dievaluasi</span>
+                                    <span>Latensi: -</span>
+                                </div>
+                            </article>
+
+                            <article class="evaluation-card qwen-card">
+                                <div class="evaluation-card-top">
+                                    <span class="model-name">Qwen 3 8B</span>
+                                    <span class="model-score">-</span>
+                                </div>
+                                <small>Alibaba Cloud</small>
+                                <div class="model-status">Menunggu hasil pengujian</div>
+                                <div class="model-answer-preview">
+                                    Jawaban model akan ditampilkan setelah pengujian.
+                                </div>
+                                <div class="model-card-footer">
+                                    <span>Belum dievaluasi</span>
+                                    <span>Latensi: -</span>
+                                </div>
+                            </article>
+
+                            <article class="evaluation-card ministral-card">
+                                <div class="evaluation-card-top">
+                                    <span class="model-name">Ministral 3 8B</span>
+                                    <span class="model-score">-</span>
+                                </div>
+                                <small>Mistral AI</small>
+                                <div class="model-status">Menunggu hasil pengujian</div>
+                                <div class="model-answer-preview">
+                                    Jawaban model akan ditampilkan setelah pengujian.
+                                </div>
+                                <div class="model-card-footer">
+                                    <span>Belum dievaluasi</span>
+                                    <span>Latensi: -</span>
+                                </div>
+                            </article>
+
+                            <article class="evaluation-card gemma-card">
+                                <div class="evaluation-card-top">
+                                    <span class="model-name">Gemma 3 4B</span>
+                                    <span class="model-score">-</span>
+                                </div>
+                                <small>Google DeepMind</small>
+                                <div class="model-status">Menunggu hasil pengujian</div>
+                                <div class="model-answer-preview">
+                                    Jawaban model akan ditampilkan setelah pengujian.
+                                </div>
+                                <div class="model-card-footer">
+                                    <span>Belum dievaluasi</span>
+                                    <span>Latensi: -</span>
+                                </div>
+                            </article>
+
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN 2: GRAFIK -->
+                    <section class="chart-panel">
+                        <div class="chart-heading">
+                            <div>
+                                <h2>⌁ Bagian 2: Diagram Perbandingan Model vs Ground Truth</h2>
+                                <p>
+                                    Visualisasi skor evaluasi semantik masing-masing
+                                    model terhadap data rujukan.
+                                </p>
+                            </div>
+                            <span class="chart-legend">● Skor Model &nbsp; ┄ Target Ideal</span>
+                        </div>
+
+                        <div id="model-comparison-chart" class="chart-placeholder">
+                            Grafik akan ditampilkan setelah hasil evaluasi tersedia.
+                        </div>
+
+                        <div class="evaluation-conclusion">
+                            <div class="conclusion-icon">▣</div>
+                            <div>
+                                <strong>Kesimpulan Evaluasi Kedekatan Ground Truth</strong>
+                                <p>
+                                    Kesimpulan akan ditampilkan berdasarkan hasil
+                                    evaluasi empat model yang telah diuji.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                <!-- BAGIAN 3: EKSPLORASI DATASET GROUND TRUTH -->
+                <section class="ground-truth-section">
+
+                    <div class="ground-truth-heading">
+                        <div>
+                            <h2>♧ Bagian 3: Eksplorasi Dataset Ground Truth Kabupaten Toba</h2>
+                            <p>
+                                Eksplorasi data rujukan wisata dan hotel yang digunakan
+                                sebagai sumber pembanding jawaban empat model LLM.
+                            </p>
+                        </div>
+                        <span class="dataset-status">● Dataset Ground Truth</span>
+                    </div>
+
+                    <!-- PILIH DATASET -->
+                    <div class="dataset-explorer">
+
+                        <div class="dataset-filter">
+                            <label for="dataset-select">Pilih Dataset</label>
+                            <select id="dataset-select">
+                                <option value="wisata_utama">Dataset Wisata Utama</option>
+                                <option value="wisata_diperluas">Dataset Wisata Diperluas</option>
+                                <option value="wisata_18_lokasi">Dataset 18 Lokasi Wisata</option>
+                                <option value="hotel">Dataset Hotel</option>
+                            </select>
+                        </div>
+
+                        <div class="dataset-summary">
+                            <div class="dataset-summary-card">
+                                <small>Total Baris Data</small>
+                                <h3 id="dataset-total-records">-</h3>
+                            </div>
+
+                            <div class="dataset-summary-card">
+                                <small>Total Kolom</small>
+                                <h3 id="dataset-total-columns">-</h3>
+                            </div>
+                        </div>
+
+                            <!-- TABEL DATASET -->
+                            <div class="table-container dataset-table-container">
+                                <table class="comparison-table" id="ground-truth-table">
+                                    <thead id="ground-truth-table-head">
+                                        <tr>
+                                            <th>Memuat Dataset...</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="ground-truth-table-body">
+                                        <tr>
+                                            <td class="empty-data">
+                                                Data sedang dimuat.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- STATISTIK DAN TABEL PENGUJIAN -->
+                    <section class="comparison-panel dashboard-history">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Ringkasan Riwayat Pengujian</h2>
+                                <p>Statistik dan rekapitulasi hasil pengujian model.</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="stat-card">
+                                <p>Model yang digunakan</p>
+                                <h2>4 Model</h2>
+                                <small>Large Language Model Open-Source</small>
+                            </div>
+
+                            <div class="stat-card">
+                                <p>Total pengujian</p>
+                                <h2 id="total-tests">0</h2>
+                                <small>Pengujian yang telah dilakukan</small>
+                            </div>
+
+                            <div class="stat-card">
+                                <p>Rata-rata cosine similarity</p>
+                                <h2 id="average-score">-</h2>
+                                <small>Menunggu hasil evaluasi</small>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Model LLM</th>
+                                        <th>Jumlah Pengujian</th>
+                                        <th>Cosine Similarity</th>
+                                        <th>Verifikasi Faktual</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-results">
+                                    <tr>
+                                        <td colspan="4" class="empty-data">
+                                            Belum ada hasil pengujian.
+                                            Silakan lakukan pengujian melalui halaman chatbot.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                                      <!-- AJAKAN PENGUJIAN ULANG -->
+                    <section class="dashboard-cta">
+                        <div>
+                            <h3>Ingin mengevaluasi kueri lain secara interaktif?</h3>
+                            <p>
+                                Jalankan pengujian inferensi baru pada konsol pengujian 4 model AI.
+                            </p>
+                        </div>
+                        <button type="button" id="dashboard-retest">
+                            ↻ Muat Ulang Pengujian
+                        </button>
+                    </section>
+
+                </div>
+            </section>
+
+        </main>
+
+        <script src="/static/app.js"></script>
+    </body>
+</html>
