@@ -1,114 +1,128 @@
-import re
-from pathlib import Path
 
+import re
 import pandas as pd
 
+from app.services.database import load_datasets_from_db
+
+
+# ==========================================
+# KATA UMUM YANG DIABAIKAN
+# ==========================================
+
 STOPWORDS = {
-    "berada", "kecamatan", "mana","apa", "saja", "yang", "ada", "di", "ke", "dari",
+    "berada", "kecamatan", "mana",
+    "apa", "saja", "yang", "ada", "di", "ke", "dari",
     "kabupaten", "toba", "wisata", "tempat", "objek",
     "informasi", "tolong", "jelaskan", "sebutkan",
     "untuk", "dan", "atau", "dengan", "berapa",
     "bagaimana", "apakah", "ini", "itu", "sekitar",
     "terdekat", "dekat", "tampilkan", "daftar",
     "adalah", "merupakan", "wilayah", "tentang",
-    "hotel", "penginapan", "akomodasi", "unggulan", "terbaik", "utama"
+    "hotel", "penginapan", "akomodasi",
+    "unggulan", "terbaik", "utama"
 }
 
-HOTEL_KEYWORDS = {"hotel", "penginapan", "akomodasi"}
 
+# ==========================================
+# NORMALISASI TEKS
+# ==========================================
 
 def normalize_text(text):
-    if text is None:
-        return ""
+    """Mengubah teks menjadi huruf kecil dan menghapus tanda baca."""
+
     return " ".join(
         re.findall(r"[a-z0-9]+", str(text).lower())
     )
 
 
-def detect_location(question, datasets):
-    question_text = normalize_text(question)
-    locations = set()
+def get_query_tokens(question):
+    """Mengambil kata penting dari pertanyaan pengguna."""
 
-    for dataset_name in [
-        "wisata_utama",
-        "wisata_diperluas",
-        "hotel"
-    ]:
-        df = datasets[dataset_name]
+    normalized = normalize_text(question)
+
+    return {
+        word
+        for word in normalized.split()
+        if len(word) >= 3 and word not in STOPWORDS
+    }
+
+
+# ==========================================
+# DETEKSI KECAMATAN
+# ==========================================
+
+def detect_location(question, datasets):
+    """Mendeteksi kecamatan berdasarkan data PostgreSQL."""
+
+    normalized_question = normalize_text(question)
+
+    all_districts = set()
+
+    for df in datasets.values():
 
         if "Kecamatan" not in df.columns:
             continue
 
-        for value in df["Kecamatan"].dropna().unique():
-            location = normalize_text(value)
-            if location:
-                locations.add(location)
+        for district in df["Kecamatan"].dropna().unique():
 
-    matches = [
-        location
-        for location in locations
-        if f" {location} " in f" {question_text} "
-    ]
+            district = str(district).strip()
 
-    if matches:
-        return max(matches, key=len)
+            if district:
+                all_districts.add(district)
+
+    # Memprioritaskan nama kecamatan yang lebih panjang
+    sorted_districts = sorted(
+        all_districts,
+        key=len,
+        reverse=True
+    )
+
+    for district in sorted_districts:
+
+        normalized_district = normalize_text(district)
+
+        if normalized_district in normalized_question:
+            return district
 
     return None
 
 
-def get_query_tokens(question, location=None):
-    words = normalize_text(question).split()
-    location_words = set(location.split()) if location else set()
-
-    return {
-        word for word in words
-        if len(word) >= 3
-        and word not in STOPWORDS
-        and word not in location_words
-    }
-
+# ==========================================
+# FILTER BERDASARKAN KECAMATAN
+# ==========================================
 
 def filter_by_location(df, location):
-    if not location or "Kecamatan" not in df.columns:
-        return df.copy()
+    """Memfilter data berdasarkan kecamatan."""
 
-    mask = df["Kecamatan"].apply(
-        lambda value: (
-            normalize_text(value) == location
-            if value is not None else False
+    if "Kecamatan" not in df.columns:
+        return df.iloc[0:0]
+
+    normalized_location = normalize_text(location)
+
+    return df[
+        df["Kecamatan"].fillna("").apply(
+            lambda value: normalize_text(value)
+            == normalized_location
         )
-    )
-
-    return df[mask].copy()
+    ]
 
 
-def format_record(row):
-    information = []
-    ignored_columns = {"No", "FID", "OBJECTID"}
+# ==========================================
+# PENCARIAN BERDASARKAN RELEVANSI
+# ==========================================
 
-    for column, value in row.items():
-        if column in ignored_columns:
-            continue
+def rank_dataset_rows(df, query_tokens, limit=5):
+    """Mencari baris dataset berdasarkan relevansi kata."""
 
-        if pd.isna(value):
-            continue
-
-        information.append(f"{column}: {value}")
-
-    return "- " + "; ".join(information)
-
-
-
-def rank_dataset_rows(df, query_tokens, search_columns, limit=10):
-    """
-    Mengutamakan kecocokan nama objek wisata atau hotel.
-    Hanya mengambil data dengan skor nama tertinggi.
-    """
+    if not query_tokens:
+        return []
 
     results = []
 
     name_columns = [
         "Nama_Wisata",
+        "Nama_Akomodasi",
+        "Nama_Hotel",
         "Nama Objek Wisata",
         "Nama Hotel",
         "Nama_Alternatif"
@@ -118,7 +132,7 @@ def rank_dataset_rows(df, query_tokens, search_columns, limit=10):
 
         name_score = 0
 
-        # Menghitung kecocokan nama
+        # Skor kecocokan nama
         for column in name_columns:
 
             if column not in row.index or pd.isna(row[column]):
@@ -128,22 +142,21 @@ def rank_dataset_rows(df, query_tokens, search_columns, limit=10):
                 normalize_text(row[column]).split()
             )
 
-            matched_tokens = query_tokens.intersection(name_tokens)
-
             name_score = max(
                 name_score,
-                len(matched_tokens)
+                len(query_tokens.intersection(name_tokens))
             )
 
-        # Menghitung kecocokan seluruh informasi
-        searchable_text = " ".join(
-            str(row[column])
-            for column in search_columns
-            if column in row.index and pd.notna(row[column])
+        # Skor kecocokan seluruh informasi
+        row_text = " ".join(
+            str(value)
+            for column, value in row.items()
+            if column not in {"id", "raw_data"}
+            and pd.notna(value)
         )
 
         row_tokens = set(
-            normalize_text(searchable_text).split()
+            normalize_text(row_text).split()
         )
 
         general_score = len(
@@ -151,6 +164,7 @@ def rank_dataset_rows(df, query_tokens, search_columns, limit=10):
         )
 
         if name_score > 0:
+
             results.append(
                 (name_score, general_score, position, row)
             )
@@ -158,7 +172,6 @@ def rank_dataset_rows(df, query_tokens, search_columns, limit=10):
     if not results:
         return []
 
-    # Ambil skor nama tertinggi saja
     highest_name_score = max(
         item[0] for item in results
     )
@@ -168,7 +181,6 @@ def rank_dataset_rows(df, query_tokens, search_columns, limit=10):
         if item[0] == highest_name_score
     ]
 
-    # Urutkan berdasarkan relevansi informasi
     results.sort(
         key=lambda item: (-item[1], item[2])
     )
@@ -177,83 +189,134 @@ def rank_dataset_rows(df, query_tokens, search_columns, limit=10):
         item[3] for item in results[:limit]
     ]
 
+
+# ==========================================
+# FORMAT DATA MENJADI KONTEKS
+# ==========================================
+
+def format_record(row):
+    """Mengubah satu baris dataset menjadi teks."""
+
+    information = []
+
+    ignored_columns = {
+        "id",
+        "raw_data",
+        "No",
+        "FID",
+        "OBJECTID"
+    }
+
+    for column, value in row.items():
+
+        if column in ignored_columns:
+            continue
+
+        if pd.isna(value):
+            continue
+
+        information.append(
+            f"{column}: {value}"
+        )
+
+    return "- " + "; ".join(information)
+
+
+# ==========================================
+# MEMBANGUN KNOWLEDGE CONTEXT
+# ==========================================
+
 def build_knowledge_context(
     question,
     category,
     limit_per_dataset=10
 ):
-    base_dir = Path(__file__).resolve().parents[2]
-    data_dir = base_dir / "data"
+    """Mengambil informasi dari PostgreSQL untuk chatbot."""
 
-    from app.services.load_dataset import load_datasets
+    # Memuat data langsung dari PostgreSQL
+    datasets = load_datasets_from_db()
 
-    datasets = load_datasets()
-    detected_location = detect_location(question, datasets)
-
+    # Menentukan dataset berdasarkan kategori
     if category == "wisata":
-        dataset_file = data_dir / "wisata_gabungan.csv"
+
+        df = datasets["lokasi_wisata"]
 
     elif category == "penginapan":
-        dataset_file = data_dir / "penginapan_bersih.csv"
+
+        df = datasets["penginapan"]
 
     else:
-        raise ValueError("Kategori tidak valid.")
 
-    if not dataset_file.exists():
-        raise FileNotFoundError(
-            f"Dataset tidak ditemukan: {dataset_file}"
+        raise ValueError(
+            "Kategori tidak valid."
         )
 
-    df = pd.read_csv(
-        dataset_file,
-        encoding="utf-8-sig"
+    # Mendeteksi kecamatan
+    detected_location = detect_location(
+        question,
+        datasets
     )
 
-    # Filter berdasarkan kecamatan
-    if detected_location and "Kecamatan" in df.columns:
+    # Pencarian berdasarkan kecamatan
+    if detected_location:
+
         filtered_df = filter_by_location(
             df,
             detected_location
         )
 
-        matched_rows = filtered_df.to_dict("records")
+        matched_rows = filtered_df.head(
+            limit_per_dataset
+        ).to_dict("records")
 
+    # Pencarian berdasarkan relevansi kata
     else:
+
         query_tokens = get_query_tokens(question)
 
         matched_rows = rank_dataset_rows(
             df=df,
             query_tokens=query_tokens,
-            search_columns=list(df.columns),
             limit=limit_per_dataset
         )
 
+    # Membentuk konteks dan sumber informasi
     context_parts = []
     source_names = []
 
     for row in matched_rows:
+
         if isinstance(row, dict):
             row = pd.Series(row)
 
-        context_parts.append(format_record(row))
+        context_parts.append(
+            format_record(row)
+        )
 
-        if "Sumber" in row.index and pd.notna(row["Sumber"]):
+        if (
+            "Sumber" in row.index
+            and pd.notna(row["Sumber"])
+        ):
+
             source = str(row["Sumber"])
 
             if source not in source_names:
                 source_names.append(source)
 
+    # Menyusun konteks untuk model
     if context_parts:
+
         context = (
-            "INFORMASI ACUAN DARI DATASET PENELITIAN:\n"
+            "INFORMASI ACUAN DARI DATABASE POSTGRESQL:\n"
             f"Kategori: {category}\n"
             + "\n".join(context_parts)
         )
 
     else:
+
         context = (
             "Tidak ditemukan informasi yang cocok "
-            "dengan pertanyaan pada dataset penelitian."
+            "dengan pertanyaan pada database penelitian."
         )
 
     return {

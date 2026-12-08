@@ -2,91 +2,123 @@
 from pathlib import Path
 import pandas as pd
 
-# Menentukan lokasi utama proyek
+# =====================================
+# LOKASI DATASET TOBA-HALBENCH
+# =====================================
+
 BASE_DIR = Path(__file__).resolve().parents[2]
 
-# Lokasi penyimpanan dataset
-DATA_DIR = BASE_DIR / "data" / "raw"
+DATA_DIR = BASE_DIR / "data" / "processed"
 
+# =====================================
+# FUNGSI MEMBACA CSV
+# =====================================
+
+def read_dataset(filename):
+    """Membaca CSV dari folder data/processed."""
+
+    file_path = DATA_DIR / filename
+
+    if not file_path.exists():
+        raise FileNotFoundError(
+            f"Dataset tidak ditemukan: {file_path}"
+        )
+
+    return pd.read_csv(
+        file_path,
+        encoding="utf-8-sig",
+        low_memory=False
+    )
+
+# =====================================
+# MEMUAT KNOWLEDGE BASE
+# =====================================
 
 def load_datasets():
-    """Membaca empat dataset wisata dan hotel."""
+    """
+    Membaca dataset utama untuk Knowledge Base
+    wisata dan penginapan Kabupaten Toba.
+    """
 
     datasets = {
-        "wisata_utama": pd.read_csv(
-            DATA_DIR / "wisata_kabupaten_toba.csv",
-            encoding="utf-8-sig"
+        "lokasi_wisata": read_dataset(
+            "knowledge_base_wisata.csv"
         ),
 
-        "wisata_diperluas": pd.read_csv(
-            DATA_DIR / "dataset_awal_wisata_kabupaten_toba_diperluas.csv",
-            encoding="utf-8-sig"
-        ),
-
-        "wisata_18_lokasi": pd.read_csv(
-            DATA_DIR / "dataset_wisata_kabupaten_toba_18_lokasi.csv",
-            encoding="utf-8-sig"
-        ),
-
-        "hotel": pd.read_csv(
-            DATA_DIR / "hotel_kabupaten_toba.csv",
-            sep=";",
-            decimal=",",
-            encoding="utf-8-sig"
+        "penginapan": read_dataset(
+            "knowledge_base_penginapan.csv"
         )
     }
 
     return datasets
 
+# =====================================
+# MEMUAT GROUND TRUTH
+# =====================================
 
-def show_dataset_summary(datasets):
-    """Menampilkan ringkasan setiap dataset."""
+def load_ground_truth():
+    """
+    Membaca dataset Ground Truth secara terpisah
+    untuk proses evaluasi jawaban model.
+    """
 
-    for nama, df in datasets.items():
-        print("=" * 60)
-        print(f"DATASET: {nama}")
-        print(f"Jumlah baris: {len(df)}")
-        print(f"Jumlah kolom: {len(df.columns)}")
+    ground_truth = read_dataset(
+        "ground_truth_evaluasi.csv"
+    )
 
-        print("\nNama kolom:")
-        print(list(df.columns))
+    return ground_truth
 
-        print("\nJumlah data kosong:")
-        data_kosong = df.isna().sum()
-        data_kosong = data_kosong[data_kosong > 0]
-
-        if data_kosong.empty:
-            print("Tidak ada data kosong.")
-        else:
-            print(data_kosong.to_string())
-
+# =====================================
+# RINGKASAN DATASET
+# =====================================
 
 def show_dataset_summary(datasets=None):
-    """Menampilkan ringkasan setiap dataset."""
 
     if datasets is None:
         datasets = load_datasets()
 
     for name, df in datasets.items():
-        print("\n" + "=" * 60)
+
+        print("\n" + "=" * 65)
         print("NAMA DATASET:", name)
-        print("=" * 60)
+        print("=" * 65)
+
         print("JUMLAH BARIS:", len(df))
         print("JUMLAH KOLOM:", len(df.columns))
-        print("DAFTAR KOLOM:", list(df.columns))
+
+        print("\nDAFTAR KOLOM:")
+        print(list(df.columns))
 
         print("\nJUMLAH DATA KOSONG:")
-        data_kosong = df.isna().sum()
-        data_kosong = data_kosong[data_kosong > 0]
+        missing = df.isna().sum()
+        missing = missing[missing > 0]
 
-        if data_kosong.empty:
+        if missing.empty:
             print("Tidak ada data kosong.")
         else:
-            print(data_kosong.to_string())
+            print(missing.to_string())
 
         print("\nCONTOH DATA:")
-        print(df.head(2).to_string(index=False))
+        print(df.head(3).to_string(index=False))
 
+    # Ringkasan Ground Truth
+
+    ground_truth = load_ground_truth()
+
+    print("\n" + "=" * 65)
+    print("DATASET GROUND TRUTH")
+    print("=" * 65)
+
+    print("JUMLAH BARIS:", len(ground_truth))
+    print("JUMLAH KOLOM:", len(ground_truth.columns))
+    print("DAFTAR KOLOM:", list(ground_truth.columns))
+
+    print("\nCONTOH GROUND TRUTH:")
+    print(ground_truth.head(3).to_string(index=False))
+
+# =====================================
+# PENGUJIAN LOAD DATASET
+# =====================================
 
 if __name__ == "__main__":
     show_dataset_summary()

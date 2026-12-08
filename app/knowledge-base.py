@@ -170,12 +170,13 @@ def build_knowledge_context(
     if detected_location and "Kecamatan" in df.columns:
         filtered_df = filter_by_location(df, detected_location)
         matched_rows = filtered_df.to_dict("records")
+
     else:
         query_tokens = get_query_tokens(question)
+
         matched_rows = rank_dataset_rows(
             df=df,
             query_tokens=query_tokens,
-            search_columns=list(df.columns),
             limit=limit_per_dataset
         )
 

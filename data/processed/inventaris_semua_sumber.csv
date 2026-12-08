@@ -1,0 +1,31 @@
+﻿Nama_File,Format,Jumlah_Baris_Data,Jumlah_Kolom,Sheet,Peran_Disaran,Catatan
+daftar_akomodasi_toba.csv,CSV,4,9,—,Sumber pendukung akomodasi,"Delimiter=','; encoding=utf-8-sig"
+daftar_hotel_penginapan_dari_buku_jenderal_dari_tano_batak.csv,CSV,6,7,—,Sumber buku; lokasi/konteks perlu dicermati,"Delimiter=','; encoding=utf-8-sig"
+dataset_awal_wisata_kabupaten_toba_diperluas.csv,CSV,42,7,—,Dataset sumber/versi awal; master gabungan lebih baru,"Delimiter=','; encoding=utf-8-sig"
+dataset_laguboti_penginapan_sumber_web.csv,CSV,11,6,—,Sumber pendukung penginapan Laguboti,"Delimiter=','; encoding=utf-8-sig"
+dataset_lokasi_wisata.csv,CSV,81,29,—,Dataset antara; gunakan master GABUNGAN_FINAL,"Delimiter=','; encoding=utf-8-sig"
+dataset_lokasi_wisata_GABUNGAN_FINAL.csv,CSV,72,29,—,Master KB wisata (utama),"Delimiter=','; encoding=utf-8-sig"
+dataset_penginapan.csv,CSV,90,20,—,Dataset antara; gunakan master GABUNGAN_FINAL,"Delimiter=','; encoding=utf-8-sig"
+dataset_penginapan_GABUNGAN_FINAL.csv,CSV,126,20,—,Master gabungan penginapan + data pendukung; perlu dipisah berdasarkan Record_Type,"Delimiter=','; encoding=utf-8-sig"
+dataset_penginapan_laguboti_hasil_pencarian.csv,CSV,13,5,—,Sumber pendukung penginapan Laguboti,"Delimiter=','; encoding=utf-8-sig"
+dataset_penginapan_toba_sumber_katalog_2021.csv,CSV,19,6,—,Sumber historis katalog 2021,"Delimiter=','; encoding=utf-8-sig"
+dataset_wisata_kabupaten_toba_18_lokasi.csv,CSV,18,8,—,Dataset lama/alternatif; kemungkinan overlap dengan master,"Delimiter=','; encoding=utf-8-sig"
+dataset_wisata_pantai_lumban_bulbul_dari_pdf.csv,CSV,1,62,—,Data pendukung rinci satu objek wisata,"Delimiter=','; encoding=utf-8-sig"
+direktori_hotel_toba_samosir_bps_2013_rapi.csv,CSV,15,14,—,Sumber historis BPS 2013,"Delimiter=','; encoding=utf-8-sig"
+ground_truth_TOBA_HALBENCH_GABUNGAN.csv,CSV,207,8,—,Ground Truth evaluasi (utama),"Delimiter=','; encoding=utf-8-sig"
+ground_truth_labersa.csv,CSV,4,9,—,Subset Ground Truth Labersa; sudah termuat di master GT,"Delimiter=','; encoding=utf-8-sig"
+hotel_kabupaten_toba.csv,CSV,29,15,—,Sumber data hotel; sebagian data telah masuk master,Delimiter=';'; encoding=utf-8-sig
+hotel_penginapan_parapat_simalungin_dari_pdf.csv,CSV,36,8,—,Di luar Kabupaten Toba; jangan masukkan ke KB Toba,"Delimiter=','; encoding=utf-8-sig"
+kandidat_duplikat_wisata_perlu_verifikasi_FINAL.csv,CSV,26,4,—,Daftar kandidat duplikat; verifikasi manual,"Delimiter=','; encoding=utf-8-sig"
+wisata_kabupaten_toba.csv,CSV,43,10,—,Sumber data wisata; sebagian data telah masuk master,"Delimiter=','; encoding=utf-8-sig"
+daftar_hotel_penginapan_dari_buku_jenderal_dari_tano_batak.xlsx,XLSX,,,Sheet1 (A1:G7),Sumber Excel/versi alternatif; cek overlap sebelum digunakan,1 sheet; total baris sheet termasuk header: 7
+dataset_labersa_toba_hotel.xlsx,XLSX,,,Ground_Truth (A1:I5); Okupansi_Kamar (A1:F7); Tipe_Kamar (A1:C12); Karyawan_FB (A1:C14); Profil_Fasilitas (A1:D22); Sumber (A1:D4),"Sumber pendukung Labersa multi-sheet; data teknis, konflik, dan sumber",6 sheet; total baris sheet termasuk header: 64
+dataset_laguboti_penginapan_sumber_web.xlsx,XLSX,,,Sheet1 (A1:F12),Sumber Excel/versi alternatif; cek overlap sebelum digunakan,1 sheet; total baris sheet termasuk header: 12
+dataset_pantai_lumban_bulbul_lengkap.xlsx,XLSX,,,Dataset Wisata (A1:BJ2); Persepsi Masyarakat (A1:H7); Data Pengunjung (A1:B5); Metadata Sumber (A1:H2),Data pendukung rinci Lumban Bulbul; simpan terpisah,4 sheet; total baris sheet termasuk header: 16
+dataset_penginapan_laguboti_hasil_pencarian.xlsx,XLSX,,,Sheet1 (A1:E14),Sumber Excel/versi alternatif; cek overlap sebelum digunakan,1 sheet; total baris sheet termasuk header: 14
+dataset_penginapan_toba_sumber_katalog_2021.xlsx,XLSX,,,Sheet1 (A1:F20),Sumber Excel/versi alternatif; cek overlap sebelum digunakan,1 sheet; total baris sheet termasuk header: 20
+direktori_hotel_toba_samosir_bps_2013_rapi.xlsx,XLSX,,,Hotel Toba Samosir (A1:N16),Sumber Excel/versi alternatif; cek overlap sebelum digunakan,1 sheet; total baris sheet termasuk header: 16
+ground_truth_TOBA_HALBENCH_GABUNGAN.xlsx,XLSX,,,Semua Ground Truth (A1:H208); Labersa Lama (A1:H5); Ground Truth Wisata (A1:H113); Ground Truth Penginapan (A1:H92),Versi Excel Ground Truth; cek konsistensi terhadap CSV utama,4 sheet; total baris sheet termasuk header: 418
+hotel_kabupaten_toba.xlsx,XLSX,,,Hotel Kab. Toba (A1:O30); Sumber & Catatan (A1:C11),Sumber Excel/versi alternatif; cek overlap sebelum digunakan,2 sheet; total baris sheet termasuk header: 41
+hotel_penginapan_parapat_simalungun_dari_pdf.xlsx,XLSX,,,Sheet1 (A1:H37),Di luar Kabupaten Toba; jangan masukkan ke KB Toba,1 sheet; total baris sheet termasuk header: 37
+wisata_kabupaten_toba.xlsx,XLSX,,,Wisata Kab. Toba (A1:J44); Sumber (A1:C10),Sumber Excel/versi alternatif; cek overlap sebelum digunakan,2 sheet; total baris sheet termasuk header: 54

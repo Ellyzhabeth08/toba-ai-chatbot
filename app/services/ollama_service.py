@@ -1,7 +1,6 @@
-
 import time
 import httpx
-
+import asyncio
 
 OLLAMA_API_URL = "http://127.0.0.1:11434/api/chat"
 
@@ -51,7 +50,12 @@ Aturan:
 """
 
 
+# ==========================================
+# GENERATE JAWABAN SATU MODEL
+# ==========================================
+
 async def generate_model_response(model_config, question, context):
+
     start_time = time.perf_counter()
 
     model_name = model_config["model"]
@@ -88,23 +92,28 @@ berikan jawaban yang relevan.
     }
 
     timeout = httpx.Timeout(
-        600.0,
+        1800.0,
         connect=10.0
     )
 
     async with httpx.AsyncClient(timeout=timeout) as client:
-        response = await client.post(
+
+        response = await asyncio.wait_for(
+            client.post(
             OLLAMA_API_URL,
             json=payload
-        )
+        ),
+        timeout=1200
+    )
 
-        response.raise_for_status()
+    response.raise_for_status()
 
-        result = response.json()
+    result = response.json()
 
     answer = result.get("message", {}).get("content", "").strip()
 
     if not answer:
+
         raise ValueError(
             f"Model {model_name} tidak menghasilkan jawaban."
         )
@@ -116,31 +125,65 @@ berikan jawaban yang relevan.
         "label": model_config["label"],
         "answer": answer,
         "status": "success",
-        "duration_seconds": round(duration, 2)
+        "duration_seconds": round(duration, 2),
+        "generation_parameters": {
+            "temperature": 0.2,
+            "seed": 42
+        }
     }
 
 
+# ==========================================
+# GENERATE JAWABAN 4 MODEL
+# ==========================================
+
 async def generate_all_models(question, context):
+
     results = []
 
-    # Model dijalankan secara bergantian
     for model_config in MODEL_CONFIG:
+
+        model_name = model_config["label"]
+
+        start_time = time.perf_counter()
+
+        print(f"\n[START] Menjalankan model: {model_name}")
+
         try:
+
             result = await generate_model_response(
                 model_config,
                 question,
                 context
             )
 
+            duration = time.perf_counter() - start_time
+
+            print(
+                f"[DONE] {model_name} selesai dalam "
+                f"{duration:.2f} detik"
+            )
+
             results.append(result)
 
-        except (httpx.HTTPError, ValueError) as error:
+        except Exception as error:
+
+            duration = time.perf_counter() - start_time
+
+            print(
+                f"[ERROR] {model_name} gagal setelah "
+                f"{duration:.2f} detik"
+            )
+
+            print(f"Penyebab: {repr(error)}")
+
             results.append({
                 "model": model_config["model"],
                 "label": model_config["label"],
-                "answer": None,
+                "answer": "Model gagal menghasilkan jawaban.",
                 "status": "error",
-                "error": str(error)
+                "error": str(error),
+                "duration_seconds": round(duration, 2)
             })
 
     return results

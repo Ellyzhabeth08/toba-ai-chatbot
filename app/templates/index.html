@@ -37,11 +37,11 @@
                     Eksplorasi Ground Truth
                 </button>
 
-                <button class="nav-item" type="button">
+                <button class="nav-item" id="nav-analysis" type="button">
                     Analisis Pola Halusinasi & Metrik
                 </button>
 
-                <button class="nav-item" type="button">
+                <button class="nav-item" id="nav-documentation" type="button">
                     Dokumentasi Metodologi & Alur Arsitektur
                 </button>
             </nav>
@@ -49,11 +49,11 @@
             <div class="navbar-actions">
                 <div class="engine-status">
                     <span></span>
-                    4-LLM Engine: Siap
+                    4-LLM 
                 </div>
 
                 <button class="quick-access" type="button">
-                    ▣ Akses Cepat
+                    TA-D3TI2024-19
                 </button>
             </div>
 
@@ -67,6 +67,25 @@
             <section id="chat-view">
 
                 <section class="hero">
+
+                    <!-- DUA GAMBAR ILUSTRASI -->
+                    <div class="hero-art-layer" aria-hidden="true">
+
+                        <!-- GAMBAR 1: ANIME -->
+                        <img
+                            src="/static/images/toba_anime_traveler.png"
+                            class="hero-art hero-art-person"
+                            alt=""
+                        >
+
+                        <!-- GAMBAR 2: DANAU TOBA -->
+                        <img
+                            src="/static/images/lake_toba_cartoon_fade.png"
+                            class="hero-art hero-art-scenery"
+                            alt=""
+                        >
+
+                    </div>
 
                     <div class="hero-content">
 
@@ -96,8 +115,8 @@
                                 </label>
 
                                 <select id="category-select">
-                                    <option value="wisata">Lokasi dan Wisata</option>
-                                    <option value="penginapan">Penginapan dan Harga Penginapan</option>
+                                    <option value="wisata">Lokasi Objek Wisata</option>
+                                    <option value="penginapan">Penginapan/Hotel</option>
                                 </select>
 
                                 <div class="question-divider"></div>
@@ -135,7 +154,7 @@
 
                             <button type="button" class="query-chip"
                                 data-question="Berapa harga hotel Labersa Balige.">
-                                Harga Hotel Labersa Balige
+                                Lokasi Hotel Labersa Balige
                             </button>
 
                             <button type="button" class="query-chip"
@@ -180,27 +199,83 @@
 
             <!-- HALAMAN DASHBOARD -->
            
-            <section id="dashboard-view" hidden>
+            <section id="dashboard-view" class="feature-view feature-dashboard" hidden>
 
                 <!-- HEADER DASHBOARD -->
                 <section class="dashboard-hero">
                     <div class="dashboard-hero-content">
                         <div class="dashboard-badges">
                             <span>✦ EKSPLORASI GROUND TRUTH & EVALUASI MODEL</span>
-                            <span>▣ Benchmark 4 Arsitektur LLM</span>
+                            <span>4 Arsitektur LLM</span>
                         </div>
 
                         <h1>Komparasi 4 Model LLM terhadap Ground Truth Wisata Toba</h1>
 
                         <p>
-                            Perbandingan empiris persentase akurasi faktual dan
-                            kedekatan semantik hasil inferensi 4 model LLM terhadap
-                            data rujukan resmi Kabupaten Toba.
+                            Perbandingan cosine similarity jawaban empat model LLM terhadap
+                            Ground Truth Kabupaten Toba. Skor kemiripan semantik tidak
+                            secara langsung menyatakan tingkat kebenaran faktual.
                         </p>
                     </div>
                 </section>
 
                 <div class="dashboard-content">
+                    <p class="evaluation-method-note">
+                        Parameter generasi seluruh model: temperature = 0.2 dan seed = 42.
+                        Cosine similarity mengukur kemiripan semantik, bukan akurasi faktual.
+                    </p>
+                
+                    <!-- STATISTIK DAN TABEL PENGUJIAN -->
+                    <section class="comparison-panel dashboard-history feature-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Ringkasan Riwayat Pengujian</h2>
+                                <p>Statistik dan rekapitulasi hasil pengujian model.</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="stat-card">
+                                <p>Model yang digunakan</p>
+                                <h2>4 Model</h2>
+                                <small>Large Language Model Open-Source</small>
+                            </div>
+
+                            <div class="stat-card">
+                                <p>Total pengujian</p>
+                                <h2 id="total-tests">0</h2>
+                                <small>Pengujian yang telah dilakukan</small>
+                            </div>
+
+                            <div class="stat-card">
+                                <p>Rata-rata cosine similarity</p>
+                                <h2 id="average-score">-</h2>
+                                <small>Menunggu hasil evaluasi</small>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Model LLM</th>
+                                        <th>Jumlah Pengujian</th>
+                                        <th>Cosine Similarity</th>
+                                        <th>Status Respons</th>
+                                        <th>Verifikasi Faktual</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-results">
+                                    <tr>
+                                        <td colspan="5" class="empty-data">
+                                            Belum ada hasil pengujian.
+                                            Silakan lakukan pengujian melalui halaman chatbot.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
 
                     <!-- PERTANYAAN YANG DIUJI -->
                     <section class="tested-question">
@@ -219,14 +294,14 @@
                     </section>
 
                     <!-- BAGIAN 1: HASIL MODEL -->
-                    <section class="evaluation-section">
+                    <section class="evaluation-section feature-panel">
 
                         <div class="evaluation-heading">
                             <div>
-                                <h2>● Bagian 1: Jawaban dari 4 Model AI & Persentase Akurasi</h2>
+                                <h2>● Bagian 1: Jawaban dari 4 Model AI & Cosine Similarity</h2>
                                 <p>
-                                    Evaluasi ketepatan informasi entitas, toponimi,
-                                    dan deteksi halusinasi masing-masing model.
+                                    Perbandingan kemiripan jawaban terhadap Ground Truth.
+                                    Verifikasi faktual belum dihitung secara otomatis.
                                 </p>
                             </div>
                         </div>
@@ -301,7 +376,7 @@
                     </section>
 
                     <!-- BAGIAN 2: GRAFIK -->
-                    <section class="chart-panel">
+                    <section class="chart-panel feature-panel">
                         <div class="chart-heading">
                             <div>
                                 <h2>⌁ Bagian 2: Diagram Perbandingan Model vs Ground Truth</h2>
@@ -318,7 +393,7 @@
                         </div>
 
                         <div class="evaluation-conclusion">
-                            <div class="conclusion-icon">▣</div>
+                            <div class="conclusion-icon"></div>
                             <div>
                                 <strong>Kesimpulan Evaluasi Kedekatan Ground Truth</strong>
                                 <p>
@@ -331,11 +406,11 @@
 
                     
                 <!-- BAGIAN 3: EKSPLORASI DATASET GROUND TRUTH -->
-                <section class="ground-truth-section">
+                <section class="ground-truth-section feature-panel">
 
                     <div class="ground-truth-heading">
                         <div>
-                            <h2>♧ Bagian 3: Eksplorasi Dataset Ground Truth Kabupaten Toba</h2>
+                            <h2>Bagian 3: Eksplorasi Dataset Ground Truth Kabupaten Toba</h2>
                             <p>
                                 Eksplorasi data rujukan wisata dan hotel yang digunakan
                                 sebagai sumber pembanding jawaban empat model LLM.
@@ -344,32 +419,52 @@
                         <span class="dataset-status">● Dataset Ground Truth</span>
                     </div>
 
-                    <!-- PILIH DATASET -->
-                    <div class="dataset-explorer">
+                    
+                            <!-- PILIH DATASET -->
+                            <div class="dataset-explorer">
 
-                        <div class="dataset-filter">
-                            <label for="dataset-select">Pilih Dataset</label>
-                            <select id="dataset-select">
-                                <option value="wisata_utama">Dataset Wisata Utama</option>
-                                <option value="wisata_diperluas">Dataset Wisata Diperluas</option>
-                                <option value="wisata_18_lokasi">Dataset 18 Lokasi Wisata</option>
-                                <option value="hotel">Dataset Hotel</option>
-                            </select>
-                        </div>
+                                <div class="dataset-filter">
+                                    <label for="dataset-select">Pilih Dataset</label>
+                                    <select id="dataset-select">
+                                        <option value="lokasi_wisata">Lokasi Objek Wisata</option>
+                                        <option value="penginapan">Penginapan/Hotel</option>
+                                        <option value="ground_truth">Ground Truth</option>
+                                    </select>
+                                </div>
 
-                        <div class="dataset-summary">
-                            <div class="dataset-summary-card">
-                                <small>Total Baris Data</small>
-                                <h3 id="dataset-total-records">-</h3>
+                                <div class="dataset-summary">
+                                    <div class="dataset-summary-card">
+                                        <small>Total Baris Data</small>
+                                        <h3 id="dataset-total-records">-</h3>
+                                    </div>
+
+                                    <div class="dataset-summary-card">
+                                        <small>Total Kolom</small>
+                                        <h3 id="dataset-total-columns">-</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PENCARIAN GROUND TRUTH -->
+                            <div class="ground-truth-search">
+                                <h3>Eksplorasi Pertanyaan Ground Truth</h3>
+                                <p>Masukkan pertanyaan untuk mencari jawaban referensi dari dataset.</p>
+
+                                <div class="ground-truth-search-form">
+                                    <input
+                                        type="text"
+                                        id="ground-truth-question"
+                                        placeholder="Contoh: Di mana lokasi Pantai Lumban Bulbul?"
+                                    >
+                                    <button type="button" id="ground-truth-search-btn">
+                                        Cari Jawaban
+                                    </button>
+                                </div>
+
+                                <div id="ground-truth-search-result"></div>
                             </div>
 
-                            <div class="dataset-summary-card">
-                                <small>Total Kolom</small>
-                                <h3 id="dataset-total-columns">-</h3>
-                            </div>
-                        </div>
-
-                            <!-- TABEL DATASET -->
+                           <!-- TABEL DATASET -->
                             <div class="table-container dataset-table-container">
                                 <table class="comparison-table" id="ground-truth-table">
                                     <thead id="ground-truth-table-head">
@@ -388,75 +483,111 @@
                                 </table>
                             </div>
 
+                            </section>
+
+                            <!-- AJAKAN PENGUJIAN ULANG -->
+                            <section class="dashboard-cta">
+                                <div>
+                                    <h3>Ingin mengevaluasi kueri lain secara interaktif?</h3>
+                                    <p>
+                                        Jalankan pengujian inferensi baru pada konsol pengujian 4 model AI.
+                                    </p>
+                                </div>
+
+                                <button type="button" id="dashboard-retest">
+                                    ↻ Muat Ulang Pengujian
+                                </button>
+                            </section>
+
+                            </div>
+                            </section>
+
+            <!-- HALAMAN ANALISIS POLA HALUSINASI & METRIK -->
+            <section id="analysis-view" class="feature-view feature-analysis" hidden>
+                <section class="dashboard-hero">
+                    <div class="dashboard-hero-content">
+                        <div class="dashboard-badges">
+                            <span>ANALISIS POLA HALUSINASI & METRIK</span>
+                            <span>Evaluasi 4 Model LLM</span>
                         </div>
-
-                    </section>
-
-
-                    <!-- STATISTIK DAN TABEL PENGUJIAN -->
-                    <section class="comparison-panel dashboard-history">
+                        <h1>Analisis Pola Halusinasi & Metrik</h1>
+                        <p>Halaman analisis untuk merangkum hasil pengujian, skor evaluasi, dan pola jawaban model berdasarkan riwayat pengujian.</p>
+                    </div>
+                </section>
+                <div class="dashboard-content">
+                    <section class="comparison-panel">
                         <div class="panel-heading">
                             <div>
-                                <h2>Ringkasan Riwayat Pengujian</h2>
-                                <p>Statistik dan rekapitulasi hasil pengujian model.</p>
+                                <span class="feature-kicker">AI INSIGHT CENTER</span>
+                                <h2>Ringkasan Analisis</h2>
+                                <p>Hasil analisis akan diisi dari data pengujian model.</p>
                             </div>
                         </div>
+                        <div id="analysis-content" class="chart-placeholder">Belum ada data analisis. Jalankan pengujian pada menu Uji & Komparasi 4 Model terlebih dahulu.</div>
+                    </section>
+                </div>
+            </section>
 
-                        <div class="dashboard-grid">
-                            <div class="stat-card">
-                                <p>Model yang digunakan</p>
-                                <h2>4 Model</h2>
-                                <small>Large Language Model Open-Source</small>
-                            </div>
-
-                            <div class="stat-card">
-                                <p>Total pengujian</p>
-                                <h2 id="total-tests">0</h2>
-                                <small>Pengujian yang telah dilakukan</small>
-                            </div>
-
-                            <div class="stat-card">
-                                <p>Rata-rata cosine similarity</p>
-                                <h2 id="average-score">-</h2>
-                                <small>Menunggu hasil evaluasi</small>
+            <!-- HALAMAN DOKUMENTASI METODOLOGI -->
+            <section id="documentation-view" class="feature-view feature-documentation" hidden>
+                <section class="dashboard-hero">
+                    <div class="dashboard-hero-content">
+                        <div class="dashboard-badges">
+                            <span>DOKUMENTASI PENELITIAN</span>
+                            <span>TOBA-HALBENCH</span>
+                        </div>
+                        <h1>Metodologi & Alur Arsitektur</h1>
+                        <p>Dokumentasi tahapan penelitian dan alur kerja sistem evaluasi halusinasi empat model LLM.</p>
+                    </div>
+                </section>
+                <div class="dashboard-content">
+                    <section class="comparison-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="feature-kicker">RESEARCH WORKFLOW</span>
+                                <h2>Metodologi Pengujian</h2>
+                                <p>Dataset rujukan digunakan sebagai konteks dan Ground Truth, pertanyaan uji diberikan kepada empat model, lalu respons dievaluasi dan dibandingkan.</p>
                             </div>
                         </div>
+                        <div id="documentation-content" class="methodology-flow">
+                            <div class="methodology-step">
+                                <span>01</span>
+                                <h3>Dataset Wisata dan Penginapan</h3>
+                                <p>Menyiapkan dataset sebagai sumber informasi dan konteks pengetahuan sistem.</p>
+                            </div>
 
-                        <div class="table-container">
-                            <table class="comparison-table">
-                                <thead>
-                                    <tr>
-                                        <th>Model LLM</th>
-                                        <th>Jumlah Pengujian</th>
-                                        <th>Cosine Similarity</th>
-                                        <th>Verifikasi Faktual</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="dashboard-results">
-                                    <tr>
-                                        <td colspan="4" class="empty-data">
-                                            Belum ada hasil pengujian.
-                                            Silakan lakukan pengujian melalui halaman chatbot.
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                            <div class="methodology-step">
+                                <span>02</span>
+                                <h3>Penyusunan Pertanyaan</h3>
+                                <p>Menentukan pertanyaan pengujian berdasarkan data Ground Truth.</p>
+                            </div>
+
+                            <div class="methodology-step">
+                                <span>03</span>
+                                <h3>Pemrosesan oleh 4 LLM</h3>
+                                <p>Memberikan pertanyaan yang sama kepada Llama, Gemma, Qwen, dan Ministral.</p>
+                            </div>
+
+                            <div class="methodology-step">
+                                <span>04</span>
+                                <h3>Pengumpulan Jawaban</h3>
+                                <p>Menyimpan respons dan waktu pemrosesan dari setiap model.</p>
+                            </div>
+
+                            <div class="methodology-step">
+                                <span>05</span>
+                                <h3>Evaluasi Ground Truth</h3>
+                                <p>Membandingkan jawaban model dengan referensi menggunakan Cosine Similarity.</p>
+                            </div>
+
+                            <div class="methodology-step">
+                                <span>06</span>
+                                <h3>Perbandingan Metrik</h3>
+                                <p>Menganalisis Similarity, waktu pemrosesan, dan keberhasilan setiap model.</p>
+                            </div>
+
                         </div>
                     </section>
-
-                                      <!-- AJAKAN PENGUJIAN ULANG -->
-                    <section class="dashboard-cta">
-                        <div>
-                            <h3>Ingin mengevaluasi kueri lain secara interaktif?</h3>
-                            <p>
-                                Jalankan pengujian inferensi baru pada konsol pengujian 4 model AI.
-                            </p>
-                        </div>
-                        <button type="button" id="dashboard-retest">
-                            ↻ Muat Ulang Pengujian
-                        </button>
-                    </section>
-
                 </div>
             </section>
 

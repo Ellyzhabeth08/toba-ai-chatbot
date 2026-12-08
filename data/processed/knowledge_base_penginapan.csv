@@ -1,0 +1,69 @@
+﻿KB_ID,Nama_Akomodasi,Jenis_Akomodasi,Kelas_Rating,Kecamatan,Alamat,Latitude,Longitude,Wisata_Terdekat,Harga_Traveloka_Rp,Harga_Expedia_Hotelscom_Rp,Harga_Penginapan_co_id_Rp,Skor_Ulasan_10,Referensi_Sumber,File_Sumber_Asal,Jenis_Record,Catatan_Verifikasi
+HOT-001,Balige Beach Hotel,Hotel,4.0,Balige,Balige,,,,395000,,,9.1,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-002,Sapadia Hotel Balige,Hotel,2.0,Balige,Balige,,,,695000,,,9.2,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-003,Labersa Hotel & Convention Center Toba,Hotel | Hotel bintang 4,2.0,Balige,Jalan Raya Pematangsiantar Balige,,,,851000,1122000,,8.6,"H1; H2 | S1, S2, S3, S4",hotel_kabupaten_toba(3).csv | daftar_akomodasi_toba(2).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-004,Purnama Balige Hotel,Hotel,3.0,Balige,Balige,,,,450000,,,8.9,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-005,Gemma Hotel Balige,Hotel,4.0,Balige,Balige,,,,624000,,,9.4,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-006,Nabasa Hotel Balige,Hotel,1.0,Balige,Balige,,,,350000,,,8.2,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-007,Mutiara Balige Hotel,Hotel,2.0,Balige,Balige,,,,305000,,,8.3,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-008,Damar Toba,Tidak dirinci,,Balige,Balige,,,,943000,,,9.4,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-009,Vany Villa Balige,Villa,3.0,Balige,Balige,,,,774000,,,9,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-010,Lago Hotel and Resto,Hotel,2.0,Balige,Balige,,,,380000,,,8.9,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-011,Sapadia Villa Lumban Silintong,Villa,,Balige,Lumban Silintong,,,Pantai Lumban Silintong (dari nama lokasi),664000,,,9.1,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-012,RAP Hotel Balige,Hotel,,Balige,Balige,,,,304000,,,8.6,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-013,RedDoorz near Pantai Lumban Bul Bul,Hotel,3.0,Balige,Balige,,,Pantai Lumban Bulbul (dari nama properti),328000,,,8.5,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-014,Sapadia Villa Balige 2,Villa,,Balige,Balige,,,,896000,,,,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-015,Hotel O Balige City Near Tugu Juara Monang,Hotel,2.0,Balige,Balige,,,,75000,72000,,8.2,H1; H2,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-016,Ompu Herti Hotel,Hotel,2.0,Balige,Balige,,,,400000,,,8.3,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-017,Sapadia Villa Balige,Villa,,Balige,Balige,,,,287000,,,7.9,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-018,Hotel Baritaland,Hotel,,Balige,Balige,,,,498000,,,,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-019,Casa Toba House near Pantai Bul-Bul,Guest house,,Balige,Balige,,,Pantai Lumban Bulbul (dari nama properti),650000,,,9.5,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-020,Sapadia Villa Balige 1,Villa,,Balige,Balige,,,,315000,,,,H1,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-021,Hotel O Karisma Residence (OYO 90645 Karisma Residence),Hotel,,Balige,Jl. S. M. Raja Balige,,,,251000,,270026,7.7,H1; H2; H3,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-022,Pudan Residence Balige By Helocus,Hotel,2.0,Balige,Balige,,,,,,145455,7.9,H1; H3,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-023,Grand Toba Hotel,Hotel,,Balige,Balige,,,,,,386364,,H3,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-024,Grand Maju Hotel,Hotel,,Balige,Balige,,,,,,272727,,H3,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-025,Hotel Toba Shanda By Helocus,Hotel,,Balige,Balige,,,,,,129545,,H3,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-026,Hotel Sumatera Balige,Hotel,3.0,Balige,Balige,,,,,,,,H2,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-027,Hotel O Adela,Hotel,,Laguboti,"Jl. Laguboti Lambow, Sibarani Nasampulu",,,,,,,,H2,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-028,Hotel O Tasya Homestay (OYO 93941),Homestay,2.0,Porsea,Patane III,2.44537,99.15525,5 menit berkendara ke Danau Toba (sumber),,,,,H4,hotel_kabupaten_toba(3).csv,Accommodation_Master,Data terisi; tetap rujuk sumber
+HOT-029,Bobocabin Signature Toba,Tidak dirinci,2.0,Ajibata,Ajibata,,,,,724000,,,H2,hotel_kabupaten_toba(3).csv,Accommodation_Master,Koordinat belum tersedia
+HOT-030,Pondok Wisata Ibu Oneng,Homestay / pondok wisata,,,Tidak disebut,,,,,,,,S5,daftar_akomodasi_toba(2).csv,Accommodation_Master,Kecamatan belum tercantum; Koordinat belum tersedia
+HOT-031,Noah Homestay,Homestay / pondok wisata,,,Tidak disebut,,,,,,,,S5,daftar_akomodasi_toba(2).csv,Accommodation_Master,Kecamatan belum tercantum; Koordinat belum tersedia
+HOT-032,Tiara Bunga Hotel,Hotel,,Tampahan,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-033,Oyo 719 Panatapan Almonsari Resort,Hotel,,Tampahan,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-034,Pondok Berata Dapdap,Hotel,,Balige,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-035,Villa Sahala Simanjuntak,Hotel,,Tampahan,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-036,Opriss Hotel,Hotel,,Ajibata,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-037,JS Hotel Balige,Hotel,,Balige,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-038,Hotel Sere Nauli,Hotel,,Laguboti,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-039,Hotel Marsaringar,Hotel,,Balige,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-040,J&J Guest House 1 Rumah,Hotel,,Balige,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-041,Homestay Ita Pagar Batu,Hotel,,Balige,,,,,,,,,"Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021","Katalog Wisata Tangguh Bencana Provinsi Sumatera Utara, 2021",Accommodation_Master,Alamat belum tercantum; Koordinat belum tersedia
+HOT-042,Bahagia Hotel,Hotel Melati,,Balige,Jl. Sisingamangaraja No. 2,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-043,Baritauli Hotel,Hotel Melati,,Laguboti,Jl. Danau Toba,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-044,Dizon Hotel,Hotel Melati,,Balige,Jl. D. I. Panjaitan No. 19,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-045,Gelora Losmen,Losmen Melati,,Balige,Jl. Sisingamangaraja No. 1,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-046,Santo Djaya Hotel,Hotel Melati,,Porsea,Jl. Sisingamangaraja No. 95,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-047,Gelora Tao Toba Beach Balige,Hotel Melati,,Balige,Jl. Pemandian No. 1,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-048,Sumatra Hotel,Hotel Melati,,Balige,Jl. Mulia Raja No. 54,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-049,Mareda Hotel,Hotel Melati,,Balige,"Jl. Pasar Melintang No. 1, Lumban Pea",,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-050,Mess Pemprov SU,Mess / akomodasi lainnya,,Balige,Jl. Pesanggrahan No. 1,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-051,Mezra Hotel,Hotel Melati,,Balige,Jl. Sisingamangaraja No. 24,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-052,Nusantara Hotel,Hotel Melati,,Balige,"Jl. Somba Debata No. 6 ABCD, Onan Ganjang",,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-053,Ompu Herti Wisma,Wisma Melati,,Balige,"Jl. Pemandian No. 2, Balige",,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-054,Pardede Onan Siliwangi,Hotel Melati,,Balige,Jl. Siliwangi No. 26,,,,,,,,BPS Direktori Hotel dan Akomodasi 2013,BPS Direktori Hotel dan Akomodasi 2013,Accommodation_Master,Koordinat belum tersedia
+HOT-055,Sere Nauli Hotel,Hotel,,Laguboti,"Jl. Sisingamangaraja No. 1, Laguboti, Kabupaten Toba, Sumatera Utara 22381",,,,,,,,Sere Nauli Hotel article / hotel site references,Sere Nauli Hotel article / hotel site references,Accommodation_Master,Koordinat belum tersedia
+HOT-056,Hotrona Hotel,Hotel,,Laguboti,"Jl. Sisingamangaraja No. 17, Laguboti, Kabupaten Toba, Sumatera Utara",,,,,,,,Sisparnas Kemenparekraf,Sisparnas Kemenparekraf,Accommodation_Master,Koordinat belum tersedia
+HOT-057,HW Hubers Laguboti,Hotel / Penginapan,,Laguboti,"Laguboti, Kabupaten Toba, Sumatera Utara",,,,,,,,Tripadvisor local map,Tripadvisor local map,Accommodation_Master,Koordinat belum tersedia
+HOT-058,OYO 91630 Mabar Homestay Syariah,Homestay,,Laguboti,"Laguboti, Kabupaten Toba, Sumatera Utara",,,,,,,,Tripadvisor local map,Tripadvisor local map,Accommodation_Master,Koordinat belum tersedia
+HOT-059,Raja Deang Guest House,Guest House,,Laguboti,"Laguboti, Kabupaten Toba, Sumatera Utara",,,,,,,,Tripadvisor local map,Tripadvisor local map,Accommodation_Master,Koordinat belum tersedia
+HOT-060,Tendy Guest House,Guest House,,Laguboti,"Laguboti, Kabupaten Toba, Sumatera Utara",,,,,,,,Tripadvisor local map,Tripadvisor local map,Accommodation_Master,Koordinat belum tersedia
+HOT-061,Grand Mareda Hotel,Hotel,,Laguboti,"Laguboti, Kabupaten Toba, Sumatera Utara",,,,,,,,Tripadvisor local map,Tripadvisor local map,Accommodation_Master,Koordinat belum tersedia
+HOT-062,Danau Toba Dreamstay,Holiday Home / Homestay,,Laguboti,"Laguboti, Kabupaten Toba, Sumatera Utara",,,,,,,,eHotelsReviews,eHotelsReviews,Accommodation_Master,Koordinat belum tersedia
+HOT-063,Hotel Bahagia,Hotel,,Laguboti,"Jalan Pasar Melintang, Tambunan, Laguboti, Kabupaten Toba, Sumatera Utara 22381",,,,,,,,,,Accommodation_Master,Referensi sumber belum tercantum; Koordinat belum tersedia
+HOT-064,"Ambarado Cafe, Resto & Hotel",Hotel / Resto,,Laguboti,"Lumban Binanga, Laguboti, Kabupaten Toba, Sumatera Utara 22381",,,,,,,,,,Accommodation_Master,Referensi sumber belum tercantum; Koordinat belum tersedia
+HOT-065,Razes Kost & Homestay,Kost / Homestay,,Laguboti,"Jl. Lintas Sumatera, Sitoluama, Laguboti, Kabupaten Toba, Sumatera Utara",,,,,,,,,,Accommodation_Master,Referensi sumber belum tercantum; Koordinat belum tersedia
+HOT-066,HW Hubers Laguboti / Hubers Hotel,Hotel,,Laguboti,"Aruan, Laguboti, Kabupaten Toba, Sumatera Utara 22381",,,,,,,,,,Accommodation_Master,Referensi sumber belum tercantum; Koordinat belum tersedia
+HOT-067,Homestay HASEN,Homestay,,Laguboti,"Jl. Pea Nauli No. 3, Aruan/Laguboti, Kabupaten Toba, Sumatera Utara 22381",,,,,,,,,,Accommodation_Master,Referensi sumber belum tercantum; Koordinat belum tersedia
+HOT-068,Labersa Toba Hotel and Convention Centre (juga ditulis Labersa Hotel & Convention Centre Toba),Hotel bintang 4,,"Balige, Kab. Toba","Balige, Kab. Toba",,,,,,,,"S1, S2, S3, S4","S1, S2, S3, S4",Accommodation_Master,Koordinat belum tersedia

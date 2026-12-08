@@ -1187,6 +1187,9 @@ button {
 .chart-placeholder {
     min-height: 280px;
     display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -1607,4 +1610,3263 @@ button {
 #ground-truth-table td:last-child {
     color: #52745e;
     font-size: 12px;
+}
+
+/* =========================================
+   ANALISIS POLA HALUSINASI & METRIK
+========================================= */
+
+.analysis-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.analysis-summary .analysis-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.analysis-summary .analysis-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+.analysis-summary .analysis-card p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #173f2b;
+    margin: 0;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   PERBANDINGAN MODEL
+========================================= */
+
+.analysis-model-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 24px;
+    align-items: stretch;
+}
+
+.analysis-model-container .analysis-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #1f6b46;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.analysis-model-container .analysis-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #173f2b;
+    margin: 0 0 20px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+.analysis-model-container .analysis-card p {
+    font-size: 14px;
+    color: #475569;
+    margin: 0 0 12px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+.analysis-model-container .analysis-card strong {
+    color: #173f2b;
+    font-weight: 700;
+}
+
+/* =========================================
+   CATATAN EVALUASI
+========================================= */
+
+.analysis-note {
+    background: #f0f5f1;
+    border: 1px solid #d8e6dc;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-top: 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.analysis-note p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    .analysis-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analysis-model-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .analysis-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-model-container {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-summary .analysis-card {
+        padding: 20px;
+    }
+
+    .analysis-model-container .analysis-card {
+        padding: 20px;
+    }
+}
+
+/* Catatan analisis */
+
+.analysis-note {
+    background: #f8fafc;
+    border-left: 4px solid #64748b;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 24px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.analysis-note p {
+    margin: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .analysis-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analysis-model-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+
+@media (max-width: 600px) {
+    .analysis-summary,
+    .analysis-model-container {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-card {
+        padding: 18px;
+    }
+}
+
+/* FIX OVERFLOW LAYOUT DASHBOARD */
+
+#dashboard-view {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.dashboard-content {
+    width: 92%;
+    max-width: 1380px;
+    margin: 35px auto 55px;
+    min-width: 0;
+}
+
+.ground-truth-section,
+.chart-panel,
+.tested-question,
+.dashboard-history {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.dataset-explorer,
+.dataset-summary,
+.dataset-table-container {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.dataset-table-container {
+    overflow-x: auto;
+}
+
+/* CENTER KARTU RINGKASAN RIWAYAT */
+
+.dashboard-history .history-summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.dashboard-history .history-summary-card h3,
+.dashboard-history .history-summary-card p,
+.dashboard-history .history-summary-card small {
+    text-align: center;
+}
+
+
+/* METODOLOGI PENELITIAN */
+
+.methodology-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 20px 0;
+}
+
+#documentation-content .methodology-step {
+    background: #092F27;
+    border: 1px solid #174D3D;
+    border-top: 4px solid #D8B45A;
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 150px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+#documentation-content .methodology-step span {
+    display: inline-block;
+    color: #D8B45A;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+#documentation-content .methodology-step h3 {
+    color: #FFFFFF;
+    font-size: 15px;
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+
+#documentation-content .methodology-step p {
+    color: #D5E2DC;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    .methodology-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .methodology-flow {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PENCARIAN GROUND TRUTH */
+
+.ground-truth-search {
+    background: #ffffff;
+    border: 1px solid #e2e8e3;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.ground-truth-search h3 {
+    color: #173f31;
+    margin: 0 0 8px;
+}
+
+.ground-truth-search p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.ground-truth-search-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.ground-truth-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #cbd5d1;
+    border-radius: 8px;
+}
+
+.ground-truth-search-form button {
+    background: #092f27;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.ground-truth-result-card {
+    background: #f7faf8;
+    border-left: 4px solid #176b50;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+    .ground-truth-search-form {
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================================
+   TOBA-HALBENCH FEATURE REDESIGN
+   Hanya fitur 2, 3, dan 4. Navbar + halaman uji utama tetap.
+========================================================= */
+:root {
+ --feature-bg:#061b15; --feature-surface:#0a2a20; --feature-surface-2:#0d3528;
+ --feature-border:rgba(65,190,143,.24); --feature-text:#edf7f1; --feature-muted:#a9c0b4;
+ --feature-emerald:#32d6a0; --feature-gold:#e6c16e;
+}
+#dashboard-view,#analysis-view,#documentation-view {
+ width:100%;max-width:none;margin:0;min-height:calc(100vh - 106px);
+ padding:34px clamp(18px,4vw,64px) 56px;color:var(--feature-text);
+ background:radial-gradient(ellipse at 82% 0%,rgba(25,132,91,.20),transparent 34%),
+ radial-gradient(ellipse at 8% 38%,rgba(12,93,66,.16),transparent 36%),
+ linear-gradient(145deg,#061b15 0%,#08271d 55%,#061a14 100%);
+ animation:featurePageIn .55s ease both;
+}
+@keyframes featurePageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#dashboard-view .dashboard-hero,#analysis-view .dashboard-hero,#documentation-view .dashboard-hero{
+ max-width:1450px;margin:0 auto 24px;padding:clamp(24px,4vw,42px);border:1px solid var(--feature-border);
+ border-radius:24px;overflow:hidden;position:relative;
+ background:radial-gradient(circle at 88% 20%,rgba(47,216,157,.18),transparent 28%),linear-gradient(115deg,rgba(10,54,39,.98),rgba(6,31,23,.96));
+ box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04);
+}
+#dashboard-view .dashboard-hero::after,#analysis-view .dashboard-hero::after,#documentation-view .dashboard-hero::after{
+ content:"TOBA • AI";position:absolute;right:4%;bottom:-22px;color:rgba(230,193,110,.08);
+ font-size:clamp(42px,8vw,110px);font-weight:900;letter-spacing:.08em;pointer-events:none;
+}
+#dashboard-view .dashboard-hero-content,#analysis-view .dashboard-hero-content,#documentation-view .dashboard-hero-content{position:relative;z-index:1;max-width:900px}
+#dashboard-view .dashboard-badges,#analysis-view .dashboard-badges,#documentation-view .dashboard-badges{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+#dashboard-view .dashboard-badges span,#analysis-view .dashboard-badges span,#documentation-view .dashboard-badges span{
+ border:1px solid rgba(230,193,110,.34);border-radius:30px;padding:7px 12px;color:var(--feature-gold);
+ background:rgba(230,193,110,.08);font-size:10px;font-weight:800;letter-spacing:.09em
+}
+#dashboard-view .dashboard-hero h1,#analysis-view .dashboard-hero h1,#documentation-view .dashboard-hero h1{
+ color:#f5fbf7;font:700 clamp(27px,3.2vw,43px)/1.16 Georgia,"Times New Roman",serif;max-width:900px;margin-bottom:14px
+}
+#dashboard-view .dashboard-hero p,#analysis-view .dashboard-hero p,#documentation-view .dashboard-hero p{
+ color:#b7cec2;font-size:14px;line-height:1.8;max-width:780px
+}
+#dashboard-view .dashboard-content,#analysis-view .dashboard-content,#documentation-view .dashboard-content{width:100%;max-width:1450px;margin:0 auto}
+#dashboard-view .tested-question,#dashboard-view .feature-panel,#analysis-view .comparison-panel,#documentation-view .comparison-panel{
+ color:var(--feature-text);background:linear-gradient(145deg,rgba(12,49,36,.96),rgba(7,34,25,.98));
+ border:1px solid var(--feature-border);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.035);margin-bottom:22px
+}
+#dashboard-view .tested-question{padding:22px 25px;border-left:3px solid var(--feature-gold)}
+#dashboard-view .tested-question-icon{background:rgba(230,193,110,.12);color:var(--feature-gold);border:1px solid rgba(230,193,110,.28);border-radius:15px}
+#dashboard-view .tested-question-content small,#dashboard-view .tested-question-meta span{color:var(--feature-gold);letter-spacing:.1em;font-weight:800}
+#dashboard-view .tested-question-content p,#dashboard-view .tested-question-meta small{color:#c1d5ca}
+#dashboard-view .evaluation-section,#dashboard-view .chart-panel,#dashboard-view .ground-truth-section,#dashboard-view .dashboard-history{padding:clamp(18px,2.4vw,30px)}
+#dashboard-view .evaluation-heading h2,#dashboard-view .chart-heading h2,#dashboard-view .ground-truth-heading h2,
+#dashboard-view .dashboard-history .panel-heading h2,#analysis-view .panel-heading h2,#documentation-view .panel-heading h2{
+ color:#f1f8f3;font:700 clamp(18px,2vw,23px)/1.3 Georgia,"Times New Roman",serif
+}
+#dashboard-view .evaluation-heading p,#dashboard-view .chart-heading p,#dashboard-view .ground-truth-heading p,
+#dashboard-view .dashboard-history .panel-heading p,#analysis-view .panel-heading p,#documentation-view .panel-heading p{
+ color:var(--feature-muted);font-size:12px;line-height:1.7;margin-top:7px
+}
+#dashboard-view .model-evaluation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:20px}
+#dashboard-view .evaluation-card{
+ position:relative;min-width:0;padding:21px;color:var(--feature-text);
+ background:linear-gradient(150deg,rgba(14,65,47,.95),rgba(6,35,26,.98));
+ border:1px solid rgba(55,194,145,.28);border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.18);
+ transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;animation:cardRise .65s both
+}
+#dashboard-view .evaluation-card:nth-child(2){animation-delay:.08s}
+#dashboard-view .evaluation-card:nth-child(3){animation-delay:.16s}
+#dashboard-view .evaluation-card:nth-child(4){animation-delay:.24s}
+#dashboard-view .evaluation-card:hover{transform:translateY(-7px);border-color:rgba(230,193,110,.7);box-shadow:0 15px 35px rgba(0,0,0,.25),0 0 22px rgba(50,214,160,.09)}
+@keyframes cardRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#dashboard-view .evaluation-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#dashboard-view .evaluation-card .model-name{color:#f3faf5;font-size:15px;font-weight:800}
+#dashboard-view .evaluation-card .model-score{color:var(--feature-gold);font-size:23px;font-weight:850}
+#dashboard-view .evaluation-card>small{color:#8fb5a2}
+#dashboard-view .evaluation-card .model-status{color:var(--feature-emerald);margin:14px 0 10px;font-size:11px}
+#dashboard-view .evaluation-card .model-answer-preview{color:#c1d5ca;background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.055);border-radius:11px;padding:12px;font-size:11px;line-height:1.65;min-height:78px}
+#dashboard-view .evaluation-card .model-card-footer{color:#a7c0b3;border-top:1px solid rgba(255,255,255,.09);margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;gap:8px;font-size:10px}
+#dashboard-view .evaluation-card.best-model{border-color:var(--feature-gold);box-shadow:0 0 0 1px rgba(230,193,110,.18),0 0 28px rgba(230,193,110,.12)}
+#dashboard-view .evaluation-card.best-model::after{content:"★ SKOR TERTINGGI";position:absolute;top:-10px;right:15px;color:#173322;background:linear-gradient(110deg,#f5d98d,#c69d45);border-radius:20px;padding:5px 10px;font-size:9px;font-weight:900;letter-spacing:.05em}
+#dashboard-view .chart-legend{color:var(--feature-gold);font-size:11px}
+#model-comparison-chart{min-height:150px;padding:18px 8px 8px;color:var(--feature-muted);background:rgba(1,16,11,.22);border:1px solid rgba(255,255,255,.055);border-radius:15px}
+.score-chart-list{display:grid;gap:17px}
+.score-chart-row{display:grid;grid-template-columns:minmax(115px,170px) 1fr 66px;align-items:center;gap:14px}
+.score-chart-name{color:#dcebe2;font-size:12px;font-weight:700}
+.score-chart-track{height:12px;border-radius:20px;background:rgba(255,255,255,.09);overflow:hidden;position:relative}
+.score-chart-fill{height:100%;width:0;display:block;border-radius:inherit;background:linear-gradient(90deg,#168b66,#43e0ae);box-shadow:0 0 14px rgba(50,214,160,.24);animation:scoreGrow 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.score-chart-row.best .score-chart-fill{background:linear-gradient(90deg,#b78a36,#f1d17c);box-shadow:0 0 17px rgba(230,193,110,.28)}
+.score-chart-value{color:var(--feature-gold);text-align:right;font-size:12px;font-weight:850}
+@keyframes scoreGrow{to{width:var(--score-width)}}
+#dashboard-view .evaluation-conclusion{color:#eaf5ee;background:linear-gradient(100deg,rgba(190,145,54,.13),rgba(13,67,47,.35));border:1px solid rgba(230,193,110,.35);border-radius:15px;margin-top:20px;padding:20px}
+#dashboard-view .evaluation-conclusion strong{color:var(--feature-gold)}
+#dashboard-view .evaluation-conclusion p{color:#c4d8cc;font-size:12px;line-height:1.7;margin-top:6px}
+#dashboard-view .dataset-status{color:#63e0b1;background:rgba(50,214,160,.09);border:1px solid rgba(50,214,160,.25)}
+#dashboard-view .dataset-filter label{color:var(--feature-gold)}
+#dashboard-view .dataset-filter select,#dashboard-view .ground-truth-search-form input{color:#eaf5ee;background:#08251b;border:1px solid rgba(70,183,139,.35);border-radius:10px;outline:none}
+#dashboard-view .ground-truth-search{color:var(--feature-text);background:rgba(2,22,15,.35);border:1px solid rgba(65,190,143,.2);border-radius:15px}
+#dashboard-view .ground-truth-search h3{color:#f1f8f3}
+#dashboard-view .ground-truth-search p{color:var(--feature-muted)}
+#dashboard-view .ground-truth-search-form button,#dashboard-view .dashboard-cta button{color:#10291e;background:linear-gradient(110deg,#f0d58b,#c49a47);border-radius:10px;font-weight:800;transition:transform .25s ease,box-shadow .25s ease}
+#dashboard-view .ground-truth-search-form button:hover,#dashboard-view .dashboard-cta button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(230,193,110,.2)}
+#dashboard-view .dataset-summary-card,#dashboard-view .stat-card{color:#eaf5ee;background:linear-gradient(145deg,#0d3829,#08271d);border:1px solid rgba(65,190,143,.24);border-radius:15px;transition:transform .25s ease,border-color .25s ease}
+#dashboard-view .dataset-summary-card:hover,#dashboard-view .stat-card:hover{transform:translateY(-4px);border-color:rgba(230,193,110,.55)}
+#dashboard-view .dataset-summary-card small,#dashboard-view .stat-card p,#dashboard-view .stat-card small{color:#a9c0b4}
+#dashboard-view .dataset-summary-card h3,#dashboard-view .stat-card h2{color:var(--feature-gold)}
+#dashboard-view .comparison-table{color:#dcebe2}
+#dashboard-view .comparison-table th{color:var(--feature-gold);background:#123b2c;border-bottom:1px solid rgba(65,190,143,.25)}
+#dashboard-view .comparison-table td{color:#c7d9cf;border-bottom:1px solid rgba(255,255,255,.08)}
+#dashboard-view .comparison-table tbody tr{transition:background .2s ease}
+#dashboard-view .comparison-table tbody tr:hover{background:rgba(50,214,160,.06)}
+#dashboard-view .empty-data{color:#91ad9e}
+#dashboard-view .dashboard-cta{border:1px solid rgba(65,190,143,.25);box-shadow:0 12px 35px rgba(0,0,0,.18)}
+#analysis-view .comparison-panel,#documentation-view .comparison-panel{padding:clamp(20px,2.8vw,34px)}
+#analysis-content{background:transparent;color:var(--feature-text);border:0;padding:0}
+#analysis-content .analysis-summary .analysis-card,#analysis-content .analysis-model-container .analysis-card{
+ color:#eaf5ee;background:linear-gradient(145deg,#0e392a,#08271d);border:1px solid rgba(65,190,143,.25);
+ border-top:2px solid var(--feature-gold);border-radius:17px;box-shadow:0 12px 30px rgba(0,0,0,.18);
+ transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;animation:cardRise .6s both
+}
+#analysis-content .analysis-card:hover{transform:translateY(-6px);border-color:rgba(230,193,110,.6);box-shadow:0 16px 34px rgba(0,0,0,.24),0 0 18px rgba(50,214,160,.08)}
+#analysis-content .analysis-card h3{color:var(--feature-gold)}
+#analysis-content .analysis-card p{color:#bfd3c8}
+#analysis-content .analysis-card strong{color:#f2f8f4}
+#analysis-content .analysis-note{color:#c5d9cd;background:rgba(230,193,110,.07);border:1px solid rgba(230,193,110,.24);border-left:4px solid var(--feature-gold);border-radius:14px}
+#analysis-content .analysis-note p{color:#c5d9cd}
+#documentation-view .methodology-flow{gap:18px}
+#documentation-view .methodology-step{
+ position:relative;overflow:hidden;background:linear-gradient(145deg,#10432f,#08271d);
+ border:1px solid rgba(65,190,143,.28);border-top:3px solid var(--feature-gold);border-radius:17px;
+ padding:25px;min-height:175px;box-shadow:0 12px 28px rgba(0,0,0,.18);
+ transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;animation:cardRise .6s both
+}
+#documentation-view .methodology-step:nth-child(2){animation-delay:.06s}
+#documentation-view .methodology-step:nth-child(3){animation-delay:.12s}
+#documentation-view .methodology-step:nth-child(4){animation-delay:.18s}
+#documentation-view .methodology-step:nth-child(5){animation-delay:.24s}
+#documentation-view .methodology-step:nth-child(6){animation-delay:.30s}
+#documentation-view .methodology-step::after{content:"";position:absolute;width:95px;height:95px;right:-35px;bottom:-40px;border:1px solid rgba(230,193,110,.18);border-radius:50%;box-shadow:0 0 0 12px rgba(230,193,110,.025),0 0 0 24px rgba(230,193,110,.02)}
+#documentation-view .methodology-step:hover{transform:translateY(-7px) scale(1.01);border-color:rgba(230,193,110,.65);box-shadow:0 17px 35px rgba(0,0,0,.25),0 0 20px rgba(50,214,160,.08)}
+#documentation-view .methodology-step span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;color:#172d20;background:linear-gradient(135deg,#f3d98e,#c69c4d);border-radius:12px;font-size:12px;font-weight:900}
+#documentation-view .methodology-step h3{color:#f2f8f4;font-size:16px}
+#documentation-view .methodology-step p{color:#b6cfc1}
+.feature-kicker{display:inline-block;color:var(--feature-emerald);font-size:10px;font-weight:900;letter-spacing:.16em;margin-bottom:9px}
+@media(max-width:1100px){#dashboard-view .model-evaluation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ #dashboard-view,#analysis-view,#documentation-view{padding:20px 14px 38px}
+ #dashboard-view .model-evaluation-grid{grid-template-columns:1fr}
+ .score-chart-row{grid-template-columns:1fr 58px;gap:8px}
+ .score-chart-name{grid-column:1/-1}
+ #dashboard-view .tested-question{align-items:flex-start;flex-wrap:wrap}
+ #dashboard-view .ground-truth-search-form{flex-direction:column}
+ #dashboard-view .ground-truth-search-form button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ #dashboard-view *,#analysis-view *,#documentation-view *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+.feature-view-enter{animation:featurePageIn .55s ease both}
+
+/* =================================================
+   REDESIGN FITUR 3 - ANALISIS POLA HALUSINASI
+   CSS DIBATASI KHUSUS #analysis-view
+================================================= */
+
+#analysis-view {
+    background: #f4f7f5;
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+/* JUDUL */
+
+#analysis-view .analysis-dashboard {
+    max-width: 1380px;
+    width: 92%;
+    margin: 30px auto 45px;
+    color: #173b2e;
+}
+
+#analysis-view .analysis-intro {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 26px;
+    animation: analysisEnter .6s ease both;
+}
+
+#analysis-view .analysis-intro-icon {
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #0d6848, #24a078);
+    color: white;
+    font-size: 29px;
+    box-shadow: 0 7px 18px rgba(21, 113, 79, .18);
+}
+
+#analysis-view .analysis-eyebrow {
+    color: #b08a3d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#analysis-view .analysis-intro h2 {
+    color: #123c2d;
+    font-size: clamp(23px, 3vw, 30px);
+    margin: 5px 0;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#analysis-view .analysis-intro p {
+    color: #718079;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* KARTU STATISTIK */
+
+#analysis-view .analysis-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+#analysis-view .analysis-kpi {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 19px;
+    border-radius: 17px;
+    border: 1px solid transparent;
+    background: white;
+    box-shadow: 0 5px 17px rgba(25, 65, 46, .045);
+    animation: analysisEnter .65s ease both;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#analysis-view .analysis-kpi:nth-child(2) {
+    animation-delay: .08s;
+}
+
+#analysis-view .analysis-kpi:nth-child(3) {
+    animation-delay: .16s;
+}
+
+#analysis-view .analysis-kpi:nth-child(4) {
+    animation-delay: .24s;
+}
+
+#analysis-view .analysis-kpi:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(25, 65, 46, .10);
+}
+
+#analysis-view .kpi-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#analysis-view .analysis-kpi span {
+    display: block;
+    color: #64736b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#analysis-view .analysis-kpi h3 {
+    color: #174c37;
+    font-size: 24px;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+#analysis-view .analysis-kpi small {
+    color: #89978f;
+    font-size: 10px;
+}
+
+#analysis-view .kpi-green {
+    background: linear-gradient(135deg, #fff, #edf8f2);
+    border-color: #c4e8d7;
+}
+
+#analysis-view .kpi-green .kpi-icon {
+    color: #16865f;
+    background: #d9f2e6;
+}
+
+#analysis-view .kpi-blue {
+    background: linear-gradient(135deg, #fff, #eef6fc);
+    border-color: #cce4f5;
+}
+
+#analysis-view .kpi-blue .kpi-icon {
+    color: #3185bc;
+    background: #dceefa;
+}
+
+#analysis-view .kpi-gold {
+    background: linear-gradient(135deg, #fff, #fff8e9);
+    border-color: #f0dfb6;
+}
+
+#analysis-view .kpi-gold .kpi-icon {
+    color: #b58b32;
+    background: #f9edcc;
+}
+
+#analysis-view .kpi-purple {
+    background: linear-gradient(135deg, #fff, #f5f0ff);
+    border-color: #dfd4f7;
+}
+
+#analysis-view .kpi-purple .kpi-icon {
+    color: #8565c4;
+    background: #eae1fc;
+}
+
+
+/* PANEL */
+
+#analysis-view .analysis-panel {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e3ebe5;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 5px 18px rgba(25, 65, 46, .045);
+    animation: analysisEnter .7s ease both;
+}
+
+#analysis-view .analysis-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#analysis-view .analysis-heading-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #e8f4ed;
+    color: #176b4b;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#analysis-view .analysis-panel-heading h3 {
+    color: #173e2e;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+#analysis-view .analysis-panel-heading p {
+    color: #8a9890;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* GRID UTAMA */
+
+#analysis-view .analysis-main-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 19px;
+    margin-bottom: 19px;
+    align-items: stretch;
+}
+
+
+/* TABEL */
+
+#analysis-view .analysis-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 11px;
+}
+
+#analysis-view .analysis-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 530px;
+}
+
+#analysis-view .analysis-table th {
+    padding: 14px 12px;
+    background: #176044;
+    color: white;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#analysis-view .analysis-table td {
+    padding: 15px 12px;
+    color: #475b50;
+    border-bottom: 1px solid #e8eee9;
+    background: #fff;
+}
+
+#analysis-view .analysis-table tbody tr:nth-child(even) td {
+    background: #f1f7f3;
+}
+
+#analysis-view .analysis-table tbody tr:hover td {
+    background: #e8f5ed;
+}
+
+#analysis-view .analysis-model-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+#analysis-view .analysis-score-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: #244536;
+    background: color-mix(in srgb, var(--score-color) 22%, white);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* GRAFIK SIMILARITY */
+
+#analysis-view .analysis-bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    padding: 12px 0 5px;
+}
+
+#analysis-view .analysis-bar-row {
+    display: grid;
+    grid-template-columns: 100px minmax(50px, 1fr) 58px;
+    gap: 10px;
+    align-items: center;
+}
+
+#analysis-view .analysis-bar-label {
+    color: #53645a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#analysis-view .analysis-bar-track,
+#analysis-view .analysis-time-track {
+    height: 13px;
+    border-radius: 20px;
+    background: #edf1ef;
+    overflow: hidden;
+}
+
+#analysis-view .analysis-bar-fill,
+#analysis-view .analysis-time-fill {
+    display: block;
+    width: var(--bar-width, var(--time-width));
+    height: 100%;
+    border-radius: 20px;
+    background: var(--bar-color, var(--time-color));
+    animation: analysisBarGrow 1s cubic-bezier(.2,.7,.3,1) both;
+}
+
+#analysis-view .analysis-bar-row strong {
+    color: #334b3e;
+    font-size: 11px;
+    text-align: right;
+}
+
+#analysis-view .analysis-chart-axis {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 110px;
+    padding-top: 10px;
+    color: #9aa69f;
+    font-size: 9px;
+}
+
+
+/* GRID BAWAH */
+
+#analysis-view .analysis-lower-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 19px;
+    margin-bottom: 19px;
+}
+
+
+/* WAKTU PEMROSESAN */
+
+#analysis-view .analysis-time-row {
+    display: grid;
+    grid-template-columns: 105px minmax(40px, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+#analysis-view .analysis-time-row > span {
+    color: #53645a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#analysis-view .analysis-time-row strong {
+    color: #43584b;
+    font-size: 10px;
+    text-align: right;
+}
+
+
+/* DONUT */
+
+#analysis-view .analysis-donut-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    min-height: 180px;
+}
+
+#analysis-view .analysis-donut {
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        #42c995 0deg var(--success-angle),
+        #f28b82 var(--success-angle) 360deg
+    );
+    position: relative;
+    animation: analysisDonutIn .9s ease both;
+}
+
+#analysis-view .analysis-donut::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border-radius: 50%;
+    background: white;
+}
+
+#analysis-view .analysis-donut > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#analysis-view .analysis-donut strong {
+    color: #18543b;
+    font-size: 24px;
+}
+
+#analysis-view .analysis-donut span {
+    color: #819087;
+    font-size: 11px;
+}
+
+#analysis-view .analysis-donut-legend p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 12px 0;
+    color: #53645a;
+    font-size: 12px;
+}
+
+#analysis-view .analysis-donut-legend span {
+    width: 11px;
+    height: 11px;
+    border-radius: 4px;
+}
+
+#analysis-view .legend-success {
+    background: #42c995;
+}
+
+#analysis-view .legend-failed {
+    background: #f28b82;
+}
+
+
+/* TEMUAN ANALISIS */
+
+#analysis-view .analysis-findings {
+    margin-bottom: 19px;
+}
+
+#analysis-view .analysis-finding-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#analysis-view .analysis-finding {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #edf1ed;
+}
+
+#analysis-view .analysis-finding:last-child {
+    border-bottom: none;
+}
+
+#analysis-view .analysis-finding > span {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    color: #a47c2e;
+    background: #fff3d6;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+#analysis-view .analysis-finding p {
+    color: #5b6b62;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* KESIMPULAN */
+
+#analysis-view .analysis-conclusion {
+    display: grid;
+    grid-template-columns: auto minmax(180px, .8fr) 2fr;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 27px;
+    margin-top: 20px;
+    border: 1px solid #e5ce91;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #fff8e9, #fffdf7);
+    box-shadow: 0 6px 18px rgba(139, 105, 44, .07);
+    animation: analysisEnter .8s ease both;
+}
+
+#analysis-view .conclusion-symbol {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #f8e8b9;
+    color: #aa822e;
+    font-size: 26px;
+}
+
+#analysis-view .conclusion-title {
+    border-right: 1px solid #e6d8b7;
+    padding-right: 18px;
+}
+
+#analysis-view .conclusion-title span {
+    color: #a47b2d;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+#analysis-view .conclusion-title h3 {
+    color: #214b37;
+    font-size: 17px;
+    margin-top: 6px;
+}
+
+#analysis-view .conclusion-text {
+    color: #56675d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* DATA KOSONG */
+
+#analysis-view .analysis-empty {
+    text-align: center;
+    padding: 65px 20px;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e4ebe5;
+}
+
+#analysis-view .analysis-empty span {
+    color: #b18c41;
+    font-size: 35px;
+}
+
+#analysis-view .analysis-empty h3 {
+    color: #174b37;
+    margin: 15px 0 8px;
+}
+
+#analysis-view .analysis-empty p {
+    color: #819087;
+    font-size: 12px;
+}
+
+
+/* ANIMASI */
+
+@keyframes analysisEnter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes analysisBarGrow {
+    from {
+        width: 0;
+    }
+    to {
+        width: var(--bar-width, var(--time-width));
+    }
+}
+
+@keyframes analysisDonutIn {
+    from {
+        transform: scale(.75) rotate(-35deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+
+    #analysis-view .analysis-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #analysis-view .analysis-main-grid,
+    #analysis-view .analysis-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #analysis-view .analysis-dashboard {
+        width: 94%;
+    }
+
+    #analysis-view .analysis-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #analysis-view .analysis-panel {
+        padding: 17px;
+    }
+
+    #analysis-view .analysis-conclusion {
+        grid-template-columns: auto 1fr;
+    }
+
+    #analysis-view .conclusion-title {
+        border-right: none;
+    }
+
+    #analysis-view .conclusion-text {
+        grid-column: 1 / -1;
+    }
+
+    #analysis-view .analysis-bar-row {
+        grid-template-columns: 85px minmax(40px, 1fr) 52px;
+    }
+
+    #analysis-view .analysis-donut-layout {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* Mengikuti preferensi pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+    #analysis-view *,
+    #analysis-view *::before,
+    #analysis-view *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =========================================
+   REDESIGN FITUR 3 - ANALISIS & METRIK
+   Semua style dibatasi di #analysis-view
+========================================= */
+
+#analysis-view .analysis-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    color: #203b32;
+    animation: analysisPageIn .5s ease both;
+}
+
+#analysis-view .analysis-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#analysis-view .analysis-kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 21px 18px;
+    border: 1px solid #e8eee9;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(27, 61, 47, .05);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#analysis-view .analysis-kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(27, 61, 47, .10);
+}
+
+#analysis-view .analysis-kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+#analysis-view .tone-mint .analysis-kpi-icon {
+    color: #16845c;
+    background: #e2f5eb;
+}
+
+#analysis-view .tone-blue .analysis-kpi-icon {
+    color: #2878b9;
+    background: #e5f1fc;
+}
+
+#analysis-view .tone-violet .analysis-kpi-icon {
+    color: #8460bd;
+    background: #f0eafa;
+}
+
+#analysis-view .tone-coral .analysis-kpi-icon {
+    color: #d46c61;
+    background: #fcece8;
+}
+
+#analysis-view .analysis-kpi-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+
+#analysis-view .analysis-kpi-copy > span {
+    color: #718078;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#analysis-view .analysis-kpi-copy strong {
+    color: #173d30;
+    font-size: clamp(19px, 2vw, 25px);
+    line-height: 1.2;
+}
+
+#analysis-view .analysis-kpi-copy small {
+    color: #929d96;
+    font-size: 11px;
+}
+
+/* PANEL UTAMA */
+
+#analysis-view .analysis-main-grid,
+#analysis-view .analysis-lower-grid {
+    display: grid;
+    gap: 18px;
+}
+
+#analysis-view .analysis-main-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+
+#analysis-view .analysis-lower-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#analysis-view .analysis-panel {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e7ede8;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(27, 61, 47, .045);
+}
+
+#analysis-view .analysis-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+#analysis-view .analysis-panel-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    color: #176044;
+    background: #e8f3ec;
+    font-size: 19px;
+}
+
+#analysis-view .analysis-panel-heading h3 {
+    margin: 0 0 5px;
+    color: #1b3e31;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#analysis-view .analysis-panel-heading p {
+    margin: 0;
+    color: #89958e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* TABEL PERBANDINGAN */
+
+#analysis-view .analysis-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#analysis-view .analysis-data-table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#analysis-view .analysis-data-table th {
+    padding: 13px 12px;
+    color: #718078;
+    background: #f4f7f4;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#analysis-view .analysis-data-table th:first-child {
+    border-radius: 9px 0 0 9px;
+}
+
+#analysis-view .analysis-data-table th:last-child {
+    border-radius: 0 9px 9px 0;
+}
+
+#analysis-view .analysis-data-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf1ed;
+    color: #53635a;
+    vertical-align: middle;
+}
+
+#analysis-view .analysis-data-table tr:last-child td {
+    border-bottom: none;
+}
+
+#analysis-view .analysis-data-table td strong {
+    color: #294638;
+}
+
+#analysis-view .analysis-model-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--model-color);
+}
+
+#analysis-view .analysis-score-pill {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 7px;
+    color: var(--model-color);
+    background: color-mix(in srgb, var(--model-color) 13%, white);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#analysis-view .analysis-status {
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#analysis-view .analysis-status.all-success {
+    color: #21956b;
+}
+
+#analysis-view .analysis-status.has-failed {
+    color: #d47a58;
+}
+
+#analysis-view .analysis-unavailable {
+    color: #a1aaa4;
+    font-size: 11px;
+}
+
+/* GRAFIK COSINE SIMILARITY */
+
+#analysis-view .analysis-bar-chart,
+#analysis-view .analysis-time-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#analysis-view .analysis-bar-row {
+    display: grid;
+    grid-template-columns: minmax(80px, 115px) minmax(50px, 1fr) 65px;
+    align-items: center;
+    gap: 12px;
+}
+
+#analysis-view .analysis-bar-label,
+#analysis-view .analysis-time-name {
+    overflow: hidden;
+    color: #596a60;
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#analysis-view .analysis-bar-track,
+#analysis-view .analysis-time-track {
+    display: block;
+    height: 11px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf1ee;
+}
+
+#analysis-view .analysis-bar-fill,
+#analysis-view .analysis-time-fill {
+    display: block;
+    width: var(--bar-size, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--bar-color, #26966c);
+    animation: analysisBarGrow .9s ease both;
+}
+
+#analysis-view .analysis-bar-row > strong,
+#analysis-view .analysis-time-row > strong {
+    color: #294638;
+    font-size: 12px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+#analysis-view .analysis-chart-footnote {
+    margin-top: 20px;
+    padding-top: 13px;
+    border-top: 1px solid #edf1ed;
+    color: #96a199;
+    font-size: 11px;
+}
+
+/* WAKTU PEMROSESAN */
+
+#analysis-view .analysis-time-row {
+    display: grid;
+    grid-template-columns: minmax(80px, 110px) minmax(50px, 1fr) 95px;
+    align-items: center;
+    gap: 12px;
+}
+
+/* DONUT CHART */
+
+#analysis-view .analysis-donut-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+}
+
+#analysis-view .analysis-donut {
+    display: grid;
+    place-items: center;
+    width: 165px;
+    height: 165px;
+    flex: 0 0 165px;
+    border-radius: 50%;
+    background: var(--donut-background);
+    position: relative;
+    animation: analysisDonutIn .8s ease both;
+}
+
+#analysis-view .analysis-donut::before {
+    position: absolute;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: #ffffff;
+    content: "";
+}
+
+#analysis-view .analysis-donut-center {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+#analysis-view .analysis-donut-center strong {
+    color: #1d4937;
+    font-size: 25px;
+}
+
+#analysis-view .analysis-donut-center span {
+    color: #8a968f;
+    font-size: 11px;
+}
+
+#analysis-view .analysis-donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+#analysis-view .analysis-donut-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #65746b;
+    font-size: 12px;
+}
+
+#analysis-view .analysis-donut-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+#analysis-view .legend-success {
+    background: #48c98a;
+}
+
+#analysis-view .legend-failed {
+    background: #f17889;
+}
+
+/* TEMUAN DAN KESIMPULAN */
+
+#analysis-view .analysis-insight-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#analysis-view .analysis-insight-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 13px;
+    border-radius: 10px;
+    color: #58685e;
+    background: #f6f8f6;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+#analysis-view .analysis-insight-bullet {
+    flex: 0 0 auto;
+    color: #c39c45;
+    font-weight: 800;
+}
+
+#analysis-view .analysis-conclusion {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid #dcebe1;
+    border-left: 4px solid #c6a34e;
+    border-radius: 14px;
+    background: #f1f7f2;
+}
+
+#analysis-view .analysis-conclusion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: #9b7b31;
+    background: #f6edda;
+    font-size: 22px;
+}
+
+#analysis-view .analysis-conclusion-title {
+    min-width: 140px;
+}
+
+#analysis-view .analysis-conclusion-title span {
+    color: #a88b48;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+#analysis-view .analysis-conclusion-title h3 {
+    margin: 5px 0 0;
+    color: #234638;
+    font-size: 15px;
+}
+
+#analysis-view .analysis-conclusion p {
+    margin: 2px 0 0;
+    color: #596d60;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+#analysis-view .analysis-method-note {
+    margin: 0;
+    padding: 13px 16px;
+    border-radius: 10px;
+    color: #7b8980;
+    background: #f6f8f6;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+#analysis-view .analysis-method-note strong {
+    color: #466052;
+}
+
+#analysis-view .analysis-empty-state {
+    padding: 45px 20px;
+    border: 1px dashed #d8e3da;
+    border-radius: 15px;
+    background: #ffffff;
+    text-align: center;
+}
+
+#analysis-view .analysis-empty-state h3 {
+    color: #294638;
+}
+
+#analysis-view .analysis-empty-state p {
+    color: #89958e;
+    font-size: 13px;
+}
+
+#analysis-view .analysis-empty-icon {
+    color: #29936a;
+    font-size: 34px;
+}
+
+#analysis-view .analysis-chart-empty {
+    color: #929d96;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ANIMASI RINGAN */
+
+#analysis-view .analysis-reveal {
+    animation: analysisReveal .55s ease both;
+    animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes analysisReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes analysisPageIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes analysisBarGrow {
+    from { width: 0; }
+    to { width: var(--bar-size, 0%); }
+}
+
+@keyframes analysisDonutIn {
+    from { opacity: .5; transform: scale(.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    #analysis-view .analysis-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #analysis-view .analysis-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    #analysis-view .analysis-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #analysis-view .analysis-panel {
+        padding: 17px;
+    }
+
+    #analysis-view .analysis-conclusion {
+        flex-wrap: wrap;
+    }
+
+    #analysis-view .analysis-conclusion p {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    #analysis-view .analysis-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #analysis-view .analysis-bar-row {
+        grid-template-columns: 82px minmax(40px, 1fr) 55px;
+        gap: 8px;
+    }
+
+    #analysis-view .analysis-time-row {
+        grid-template-columns: 75px minmax(40px, 1fr) 82px;
+        gap: 8px;
+    }
+}
+
+/* Menyembunyikan semua halaman yang tidak aktif */
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   FIX TAMPILAN FITUR 3 - SESUAI RENDERAN JS
+========================================== */
+
+#analysis-view .dashboard-content {
+    padding: 22px 28px 32px;
+    background: #f3f7f4;
+}
+
+#analysis-view .comparison-panel {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#analysis-view .comparison-panel > .panel-heading {
+    display: none;
+}
+
+#analysis-view #analysis-content.chart-placeholder {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Judul analisis */
+
+#analysis-view .analysis-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #294638;
+}
+
+#analysis-view .analysis-intro {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border-radius: 15px;
+    background: #ffffff;
+    border: 1px solid #e5ece6;
+}
+
+#analysis-view .analysis-intro-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    color: #176044;
+    background: #e8f3ec;
+    font-size: 24px;
+}
+
+#analysis-view .analysis-eyebrow {
+    color: #b18b3e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+#analysis-view .analysis-intro h2 {
+    margin: 5px 0;
+    color: #183d2e;
+    font-size: 21px;
+}
+
+#analysis-view .analysis-intro p {
+    margin: 0;
+    color: #819087;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Kartu statistik */
+
+#analysis-view .analysis-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#analysis-view .analysis-kpi {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 19px 16px;
+    border: 1px solid #e5ece6;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(26, 57, 42, .04);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#analysis-view .analysis-kpi:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(26, 57, 42, .09);
+}
+
+#analysis-view .kpi-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+#analysis-view .kpi-green .kpi-icon {
+    color: #16845c;
+    background: #e1f4e9;
+}
+
+#analysis-view .kpi-blue .kpi-icon {
+    color: #2878b9;
+    background: #e5f1fc;
+}
+
+#analysis-view .kpi-gold .kpi-icon {
+    color: #a98231;
+    background: #f8f0dc;
+}
+
+#analysis-view .kpi-purple .kpi-icon {
+    color: #8460bd;
+    background: #f0eafa;
+}
+
+#analysis-view .analysis-kpi span {
+    color: #78867d;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#analysis-view .analysis-kpi h3 {
+    margin: 6px 0;
+    color: #1b4936;
+    font-size: 23px;
+}
+
+#analysis-view .analysis-kpi small {
+    color: #9aa49d;
+    font-size: 10px;
+}
+
+/* Panel dan judul panel */
+
+#analysis-view .analysis-main-grid,
+#analysis-view .analysis-lower-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#analysis-view .analysis-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e5ece6;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(26, 57, 42, .04);
+}
+
+#analysis-view .analysis-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 21px;
+}
+
+#analysis-view .analysis-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    color: #176044;
+    background: #e8f3ec;
+    font-size: 19px;
+}
+
+#analysis-view .analysis-panel-heading h3 {
+    margin: 0 0 5px;
+    color: #244638;
+    font-size: 15px;
+}
+
+#analysis-view .analysis-panel-heading p {
+    margin: 0;
+    color: #89968e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Tabel perbandingan */
+
+#analysis-view .analysis-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#analysis-view .analysis-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#analysis-view .analysis-table th {
+    padding: 12px 10px;
+    color: #63766a;
+    background: #f1f6f2;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+#analysis-view .analysis-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #edf1ed;
+    color: #596a60;
+}
+
+#analysis-view .analysis-table tbody tr:hover {
+    background: #f8faf8;
+}
+
+#analysis-view .analysis-table td strong {
+    color: #284638;
+}
+
+#analysis-view .analysis-model-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 7px;
+    border-radius: 50%;
+}
+
+#analysis-view .analysis-score-pill {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 7px;
+    color: var(--score-color);
+    background: #f1f5f2;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Grafik cosine similarity */
+
+#analysis-view .analysis-bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#analysis-view .analysis-bar-row {
+    display: grid;
+    grid-template-columns: 105px minmax(40px, 1fr) 60px;
+    align-items: center;
+    gap: 10px;
+}
+
+#analysis-view .analysis-bar-label {
+    color: #5c6e63;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#analysis-view .analysis-bar-track,
+#analysis-view .analysis-time-track {
+    height: 11px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf1ee;
+}
+
+#analysis-view .analysis-bar-fill {
+    width: var(--bar-width, 0%);
+    height: 100%;
+    border-radius: 20px;
+    background: var(--bar-color, #42c995);
+    animation: analysisGrow .9s ease both;
+}
+
+#analysis-view .analysis-bar-row strong {
+    color: #334d3d;
+    font-size: 11px;
+    text-align: right;
+}
+
+#analysis-view .analysis-chart-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px solid #edf1ed;
+    color: #9aa49d;
+    font-size: 10px;
+}
+
+/* Waktu pemrosesan */
+
+#analysis-view .analysis-time-row {
+    display: grid;
+    grid-template-columns: 105px minmax(40px, 1fr) 95px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+#analysis-view .analysis-time-row > span {
+    color: #5c6e63;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#analysis-view .analysis-time-fill {
+    width: var(--time-width, 0%);
+    height: 100%;
+    border-radius: 20px;
+    background: var(--time-color, #42c995);
+    animation: analysisGrow .9s ease both;
+}
+
+#analysis-view .analysis-time-row strong {
+    color: #334d3d;
+    font-size: 10px;
+    text-align: right;
+}
+
+/* Donut chart */
+
+#analysis-view .analysis-donut-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+#analysis-view .analysis-donut {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 165px;
+    height: 165px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        #42c995 0deg var(--success-angle),
+        #f17889 var(--success-angle) 360deg
+    );
+}
+
+#analysis-view .analysis-donut::before {
+    position: absolute;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: #ffffff;
+    content: "";
+}
+
+#analysis-view .analysis-donut > div {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+#analysis-view .analysis-donut strong {
+    color: #1c4936;
+    font-size: 24px;
+}
+
+#analysis-view .analysis-donut span {
+    color: #87958c;
+    font-size: 11px;
+}
+
+#analysis-view .analysis-donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#analysis-view .analysis-donut-legend p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #65746b;
+    font-size: 12px;
+}
+
+#analysis-view .legend-success,
+#analysis-view .legend-failed {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+#analysis-view .legend-success {
+    background: #42c995;
+}
+
+#analysis-view .legend-failed {
+    background: #f17889;
+}
+
+/* Temuan analisis */
+
+#analysis-view .analysis-finding-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#analysis-view .analysis-finding {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #f5f8f5;
+}
+
+#analysis-view .analysis-finding > span {
+    color: #b18b3e;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+#analysis-view .analysis-finding p {
+    margin: 0;
+    color: #637268;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#analysis-view .analysis-finding strong {
+    color: #294638;
+}
+
+/* Kesimpulan */
+
+#analysis-view .analysis-conclusion {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 22px;
+    border: 1px solid #dce9df;
+    border-left: 4px solid #c6a34e;
+    border-radius: 14px;
+    background: #f0f6f1;
+}
+
+#analysis-view .conclusion-symbol {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    color: #9b7b31;
+    background: #f6edda;
+    font-size: 21px;
+}
+
+#analysis-view .conclusion-title {
+    min-width: 150px;
+}
+
+#analysis-view .conclusion-title span {
+    color: #a88b48;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#analysis-view .conclusion-title h3 {
+    margin: 5px 0 0;
+    color: #244638;
+    font-size: 14px;
+}
+
+#analysis-view .conclusion-text {
+    color: #586b5f;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Kondisi belum ada data */
+
+#analysis-view .analysis-empty {
+    padding: 45px 20px;
+    border: 1px dashed #d8e3da;
+    border-radius: 14px;
+    background: #ffffff;
+    text-align: center;
+}
+
+#analysis-view .analysis-empty > span {
+    color: #29936a;
+    font-size: 32px;
+}
+
+#analysis-view .analysis-empty h3 {
+    color: #294638;
+}
+
+#analysis-view .analysis-empty p {
+    color: #89958e;
+    font-size: 12px;
+}
+
+/* Animasi */
+
+@keyframes analysisGrow {
+    from { width: 0; }
+}
+
+/* Tampilan layar kecil */
+
+@media (max-width: 1050px) {
+    #analysis-view .analysis-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #analysis-view .analysis-main-grid,
+    #analysis-view .analysis-lower-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #analysis-view .dashboard-content {
+        padding: 15px;
+    }
+
+    #analysis-view .analysis-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #analysis-view .analysis-panel {
+        padding: 16px;
+    }
+
+    #analysis-view .analysis-conclusion {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    #analysis-view .conclusion-text {
+        flex-basis: 100%;
+    }
+
+    #analysis-view .analysis-bar-row {
+        grid-template-columns: 85px minmax(30px, 1fr) 55px;
+    }
+}
+
+/* =====================================
+   PERBAIKAN KONTRAS TABEL GROUND TRUTH
+===================================== */
+
+#dashboard-view table tbody tr {
+    background: #edf5ef !important;
+}
+
+#dashboard-view table tbody tr:nth-child(even) {
+    background: #dfece3 !important;
+}
+
+#dashboard-view table tbody td {
+    color: #244638 !important;
+    opacity: 1 !important;
+    font-weight: 500;
+    padding: 14px 16px;
+}
+
+#dashboard-view table tbody tr:hover {
+    background: #cfe4d5 !important;
+}
+
+#dashboard-view table thead th {
+    background: #124332 !important;
+    color: #f5d98e !important;
+    font-weight: 700;
+}
+
+/* Memastikan teks di dalam tabel tetap jelas */
+#dashboard-view table tbody td * {
+    color: #244638 !important;
+    opacity: 1 !important;
+}
+
+/* =====================================
+   RAPATKAN JARAK HERO DAN KONTEN FITUR 3
+===================================== */
+
+#analysis-view > .dashboard-hero {
+    margin-bottom: 0 !important;
+}
+
+#analysis-view > .dashboard-content {
+    margin-top: 0 !important;
+    padding-top: 10px !important;
+}
+
+#analysis-view .comparison-panel {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+#analysis-view .analysis-dashboard {
+    gap: 16px !important;
+}
+
+#analysis-view .analysis-intro {
+    margin-top: 0 !important;
+}
+
+/* =====================================
+   PERBAIKAN POSISI TEKS HERO FITUR 3
+===================================== */
+
+#analysis-view > .dashboard-hero .dashboard-hero-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+}
+
+#analysis-view > .dashboard-hero .dashboard-badges {
+    justify-content: flex-start !important;
+    align-self: flex-start !important;
+}
+
+#analysis-view > .dashboard-hero h1,
+#analysis-view > .dashboard-hero p {
+    width: 100%;
+    text-align: left !important;
+    margin-left: 0 !important;
+}
+
+#analysis-view > .dashboard-hero h1 {
+    margin-top: 10px;
+}
+
+#analysis-view > .dashboard-hero p {
+    margin-top: 8px;
+}
+
+/* =====================================
+   RATA KIRI HERO FITUR 2
+===================================== */
+
+#dashboard-view > .dashboard-hero .dashboard-hero-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+}
+
+#dashboard-view > .dashboard-hero .dashboard-badges {
+    justify-content: flex-start !important;
+    align-self: flex-start !important;
+}
+
+#dashboard-view > .dashboard-hero h1,
+#dashboard-view > .dashboard-hero p {
+    width: 100%;
+    text-align: left !important;
+    margin-left: 0 !important;
+}
+
+#dashboard-view > .dashboard-hero h1 {
+    margin-top: 10px;
+}
+
+#dashboard-view > .dashboard-hero p {
+    margin-top: 8px;
+}
+
+/* RAPIIKAN HEADER ANALISIS - RATA KIRI */
+
+#analysis-view .analysis-intro {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    padding: 20px 24px !important;
+    text-align: left !important;
+}
+
+#analysis-view .analysis-intro > div:last-child {
+    flex: 1;
+    text-align: left !important;
+    align-items: flex-start !important;
+}
+
+#analysis-view .analysis-eyebrow {
+    display: block;
+    text-align: left !important;
+    margin: 0 0 5px !important;
+}
+
+#analysis-view .analysis-intro h2 {
+    text-align: left !important;
+    margin: 0 0 6px !important;
+}
+
+#analysis-view .analysis-intro p {
+    text-align: left !important;
+    margin: 0 !important;
+}
+
+/* =====================================
+   SEMUA JUDUL PANEL FITUR 3 RATA KIRI
+===================================== */
+
+#analysis-view .analysis-panel-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    gap: 12px !important;
+}
+
+#analysis-view .analysis-panel-heading > div:not(.analysis-heading-icon) {
+    flex: 1 !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+}
+
+#analysis-view .analysis-panel-heading h3 {
+    width: 100% !important;
+    margin: 0 0 5px !important;
+    text-align: left !important;
+}
+
+#analysis-view .analysis-panel-heading p {
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+/* Judul bagian temuan evaluasi */
+#analysis-view .findings-panel .analysis-panel-heading {
+    justify-content: flex-start !important;
+}
+
+#analysis-view .findings-panel .analysis-panel-heading > div {
+    text-align: left !important;
+}
+
+
+/* ==========================================
+   FINAL LAYOUT HERO TOBA-HALBENCH
+   Mempertahankan desain awal + 2 ilustrasi
+========================================== */
+
+#chat-view .hero {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-height: 530px !important;
+    padding: 55px 20px 130px !important;
+    overflow: hidden !important;
+    isolation: isolate;
+}
+
+/* Lapisan gambar */
+#chat-view .hero-art-layer {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+}
+
+/* Konten utama kembali ke tengah */
+#chat-view .hero-content {
+    position: relative !important;
+    z-index: 3 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    margin: 0 auto !important;
+    padding: 0 12px !important;
+    text-align: center !important;
+}
+
+/* Label lokasi */
+#chat-view .hero-location {
+    justify-content: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Judul utama */
+#chat-view .hero-content h1 {
+    width: 100% !important;
+    max-width: 850px !important;
+    margin: 18px auto 12px !important;
+    text-align: center !important;
+}
+
+/* Deskripsi */
+#chat-view .hero-description {
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+/* Form pertanyaan */
+#chat-view .question-panel {
+    position: relative !important;
+    z-index: 4 !important;
+    width: min(100%, 650px) !important;
+    margin: 28px auto 0 !important;
+}
+
+/* Kueri cepat */
+#chat-view .quick-queries {
+    position: relative !important;
+    z-index: 4 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    margin: 18px auto 0 !important;
+    text-align: center !important;
+}
+
+/* Karakter anime sebelah kiri */
+#chat-view .hero-art-person {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: clamp(140px, 19vw, 245px) !important;
+    max-height: 76% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: bottom left !important;
+    z-index: 2 !important;
+    animation: tobaPersonFloat 5s ease-in-out infinite;
+}
+
+/* Ilustrasi Danau Toba dan karakter sebelah kanan */
+#chat-view .hero-art-scenery {
+    position: absolute !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: clamp(300px, 43vw, 590px) !important;
+    max-height: 68% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: bottom right !important;
+    z-index: 1 !important;
+    opacity: .95 !important;
+    animation: tobaSceneryFloat 7s ease-in-out infinite;
+}
+
+/* Animasi lembut */
+@keyframes tobaPersonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes tobaSceneryFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    #chat-view .hero {
+        min-height: 560px !important;
+        padding-top: 45px !important;
+    }
+
+    #chat-view .hero-art-person {
+        width: 145px !important;
+        opacity: .75;
+    }
+
+    #chat-view .hero-art-scenery {
+        width: 310px !important;
+        opacity: .75 !important;
+    }
+
+    #chat-view .hero-content {
+        max-width: 760px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    #chat-view .hero {
+        min-height: 610px !important;
+        padding: 35px 14px 120px !important;
+    }
+
+    #chat-view .hero-art-person {
+        width: 105px !important;
+        opacity: .5;
+    }
+
+    #chat-view .hero-art-scenery {
+        width: 210px !important;
+        opacity: .45 !important;
+    }
+
+    #chat-view .hero-content h1 {
+        font-size: clamp(25px, 7vw, 36px) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #chat-view .hero-art {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   FINAL HERO LAYOUT - TOBA-HALBENCH
+========================================== */
+
+#chat-view .hero {
+    position: relative !important;
+    min-height: 560px !important;
+    padding: 55px 24px 145px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    overflow: hidden !important;
+    isolation: isolate;
+}
+
+/* LAPISAN ILUSTRASI */
+#chat-view .hero-art-layer {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+/* KONTEN UTAMA TETAP DI TENGAH */
+#chat-view .hero-content {
+    position: relative !important;
+    z-index: 4 !important;
+    width: 100% !important;
+    max-width: 1050px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+/* JUDUL */
+#chat-view .hero-content h1 {
+    width: 100% !important;
+    max-width: 1000px !important;
+    text-align: center !important;
+}
+
+/* DESKRIPSI */
+#chat-view .hero-description {
+    max-width: 700px !important;
+    text-align: center !important;
+}
+
+/* FORM */
+#chat-view .question-panel {
+    position: relative !important;
+    z-index: 5 !important;
+    width: 100% !important;
+    max-width: 770px !important;
+    margin: 35px auto 0 !important;
+}
+
+/* Kueri cepat */
+#chat-view .quick-queries {
+    position: relative !important;
+    z-index: 5 !important;
+    max-width: 800px !important;
+    margin: 22px auto 0 !important;
+    justify-content: center !important;
+}
+
+/* GAMBAR 1: KARAKTER ANIME DI KIRI */
+#chat-view .hero-art-person {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: clamp(145px, 19vw, 210px) !important;
+    height: auto !important;
+    max-height: 68% !important;
+    object-fit: contain !important;
+    object-position: bottom left !important;
+    z-index: 3 !important;
+    animation: tobaPersonFloat 5s ease-in-out infinite;
+}
+
+/* GAMBAR 2: PEMANDANGAN DANAU TOBA
+   MEMENUHI BAGIAN BAWAH HERO */
+#chat-view .hero-art-scenery {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 245px !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center bottom !important;
+    opacity: .65 !important;
+    z-index: 2 !important;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,.5) 32%,
+        black 75%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,.5) 32%,
+        black 75%
+    );
+}
+
+/* ANIMASI */
+@keyframes tobaPersonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* LAYAR KECIL */
+@media (max-width: 700px) {
+    #chat-view .hero {
+        min-height: 620px !important;
+        padding: 40px 16px 125px !important;
+    }
+
+    #chat-view .hero-art-person {
+        width: 110px !important;
+        opacity: .65;
+    }
+
+    #chat-view .hero-art-scenery {
+        height: 175px !important;
+        opacity: .45 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #chat-view .hero-art {
+        animation: none !important;
+    }
+}
+
+/* =====================================
+   FULL SCREEN HERO - FITUR 1
+===================================== */
+
+#chat-view {
+    min-height: calc(100vh - 98px) !important;
+    background: #063426 !important;
+}
+
+#chat-view .hero {
+    width: 100% !important;
+    min-height: calc(100vh - 98px) !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding-bottom: 145px !important;
+    background-color: #063426 !important;
+    overflow: hidden !important;
+}
+
+/* Pemandangan tetap berada di dasar hero */
+#chat-view .hero-art-scenery {
+    bottom: 0 !important;
+}
+
+/* Karakter tetap berada di dasar hero */
+#chat-view .hero-art-person {
+    bottom: 0 !important;
+}
+
+/* Mencegah area putih di bawah halaman */
+body,
+.main-content {
+    background-color: #063426;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 700px) {
+    #chat-view,
+    #chat-view .hero {
+        min-height: calc(100svh - 120px) !important;
+    }
+}
+
+/* =====================================
+   FULL SCREEN HERO - FITUR 1
+===================================== */
+
+#chat-view {
+    min-height: calc(100vh - 98px) !important;
+    background: #063426 !important;
+}
+
+#chat-view .hero {
+    width: 100% !important;
+    min-height: calc(100vh - 98px) !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding-bottom: 145px !important;
+    background-color: #063426 !important;
+    overflow: hidden !important;
+}
+
+/* Pemandangan tetap berada di dasar hero */
+#chat-view .hero-art-scenery {
+    bottom: 0 !important;
+}
+
+/* Karakter tetap berada di dasar hero */
+#chat-view .hero-art-person {
+    bottom: 0 !important;
+}
+
+/* Mencegah area putih di bawah halaman */
+body,
+.main-content {
+    background-color: #063426;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 700px) {
+    #chat-view,
+    #chat-view .hero {
+        min-height: calc(100svh - 120px) !important;
+    }
+}
+
+
+/* =====================================
+   KOTAK HASIL KOMPARASI 4 MODEL
+   KHUSUS FITUR 1
+===================================== */
+
+#chat-view #results-section {
+    margin: 32px auto;
+    padding: 26px;
+    width: calc(100% - 48px);
+    max-width: 1300px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .08);
+}
+
+/* Judul hasil */
+#chat-view #results-section .section-heading {
+    text-align: left !important;
+    margin: 0 0 22px;
+}
+
+#chat-view #results-section .section-heading h2 {
+    color: #174633;
+    text-align: left !important;
+    margin: 5px 0 7px;
+}
+
+#chat-view #results-section .section-heading p {
+    color: #7a8980;
+    text-align: left !important;
+}
+
+/* Susunan empat kartu model */
+#chat-view #model-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+/* Kotak masing-masing model */
+#chat-view #model-results > * {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5ece6;
+    border-radius: 14px;
+    background: #f9fbf9;
+    box-shadow: 0 3px 12px rgba(24, 64, 45, .04);
+    transition: transform .25s ease,
+                box-shadow .25s ease;
+}
+
+#chat-view #model-results > *:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(24, 64, 45, .09);
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 700px) {
+    #chat-view #results-section {
+        width: calc(100% - 24px);
+        padding: 16px;
+        margin: 22px auto;
+    }
+
+    #chat-view #model-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   KOTAK HASIL KOMPARASI 4 MODEL
+   KHUSUS FITUR 1
+===================================== */
+
+#chat-view #results-section {
+    margin: 32px auto;
+    padding: 26px;
+    width: calc(100% - 48px);
+    max-width: 1300px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .08);
+}
+
+/* Judul hasil */
+#chat-view #results-section .section-heading {
+    text-align: left !important;
+    margin: 0 0 22px;
+}
+
+#chat-view #results-section .section-heading h2 {
+    color: #174633;
+    text-align: left !important;
+    margin: 5px 0 7px;
+}
+
+#chat-view #results-section .section-heading p {
+    color: #7a8980;
+    text-align: left !important;
+}
+
+/* Susunan empat kartu model */
+#chat-view #model-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+/* Kotak masing-masing model */
+#chat-view #model-results > * {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5ece6;
+    border-radius: 14px;
+    background: #f9fbf9;
+    box-shadow: 0 3px 12px rgba(24, 64, 45, .04);
+    transition: transform .25s ease,
+                box-shadow .25s ease;
+}
+
+#chat-view #model-results > *:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(24, 64, 45, .09);
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 700px) {
+    #chat-view #results-section {
+        width: calc(100% - 24px);
+        padding: 16px;
+        margin: 22px auto;
+    }
+
+    #chat-view #model-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   KOTAK HASIL KOMPARASI 4 MODEL
+   KHUSUS FITUR 1
+===================================== */
+
+#chat-view #results-section {
+    margin: 32px auto;
+    padding: 26px;
+    width: calc(100% - 48px);
+    max-width: 1300px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .08);
+}
+
+/* Judul hasil */
+#chat-view #results-section .section-heading {
+    text-align: left !important;
+    margin: 0 0 22px;
+}
+
+#chat-view #results-section .section-heading h2 {
+    color: #174633;
+    text-align: left !important;
+    margin: 5px 0 7px;
+}
+
+#chat-view #results-section .section-heading p {
+    color: #7a8980;
+    text-align: left !important;
+}
+
+/* Susunan empat kartu model */
+#chat-view #model-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+/* Kotak masing-masing model */
+#chat-view #model-results > * {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e5ece6;
+    border-radius: 14px;
+    background: #f9fbf9;
+    box-shadow: 0 3px 12px rgba(24, 64, 45, .04);
+    transition: transform .25s ease,
+                box-shadow .25s ease;
+}
+
+#chat-view #model-results > *:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(24, 64, 45, .09);
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 700px) {
+    #chat-view #results-section {
+        width: calc(100% - 24px);
+        padding: 16px;
+        margin: 22px auto;
+    }
+
+    #chat-view #model-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   PERBAIKAN GRAFIK BAGIAN 2 - FITUR 2
+========================================== */
+
+#dashboard-view #model-comparison-chart {
+    width: 100% !important;
+    min-height: 250px !important;
+    box-sizing: border-box !important;
+}
+
+#dashboard-view #model-comparison-chart .dashboard-score-chart {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 22px !important;
+    padding: 24px !important;
+    box-sizing: border-box !important;
+}
+
+#dashboard-view #model-comparison-chart .dashboard-score-row {
+    display: grid !important;
+    grid-template-columns: 150px minmax(0, 1fr) 75px !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 25px !important;
+    gap: 14px !important;
+    box-sizing: border-box !important;
+}
+
+#dashboard-view #model-comparison-chart .dashboard-score-label {
+    display: block !important;
+    color: #e1eee5 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+
+#dashboard-view #model-comparison-chart .dashboard-score-track {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 14px !important;
+    overflow: hidden !important;
+    border-radius: 30px !important;
+    background: #204e3c !important;
+}
+
+#dashboard-view #model-comparison-chart .dashboard-score-fill {
+    display: block !important;
+    height: 100% !important;
+    min-height: 14px !important;
+    max-width: 100% !important;
+    border-radius: 30px !important;
+    transition: width .9s ease !important;
+}
+
+#dashboard-view #model-comparison-chart .dashboard-score-row strong {
+    display: block !important;
+    color: #f0d58f !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+}
+
+#dashboard-view #model-comparison-chart .dashboard-score-axis {
+    display: flex !important;
+    justify-content: space-between !important;
+    width: auto !important;
+    margin-left: 164px !important;
+    color: #c4d9cb !important;
+    font-size: 11px !important;
+}
+
+@media (max-width: 650px) {
+    #dashboard-view #model-comparison-chart .dashboard-score-row {
+        grid-template-columns: 100px minmax(0, 1fr) 60px !important;
+        gap: 8px !important;
+    }
+
+    #dashboard-view #model-comparison-chart .dashboard-score-axis {
+        margin-left: 108px !important;
+    }
 }

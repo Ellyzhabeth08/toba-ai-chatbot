@@ -1,0 +1,6 @@
+id,kategori,pertanyaan,jawaban_ground_truth,sumber
+GT001,wisata,Apa saja tempat wisata di Balige?,Pantai Lumban Bulbul merupakan salah satu objek wisata di Balige.,dataset_wisata
+GT002,wisata,Di mana lokasi Pantai Lumban Bulbul?,Pantai Lumban Bulbul berada di Kabupaten Toba.,dataset_wisata
+GT003,wisata,Apa saja objek wisata di Kabupaten Toba?,Kabupaten Toba memiliki beberapa objek wisata yang tercatat dalam dataset penelitian.,dataset_wisata
+GT004,penginapan,Apa saja penginapan di Kabupaten Toba?,Daftar penginapan mengacu pada nama-nama yang tersedia dalam dataset penelitian.,dataset_penginapan
+GT005,penginapan,Informasi penginapan apa saja yang tersedia?,Informasi penginapan mengacu pada data penginapan yang dikumpulkan dalam penelitian.,dataset_penginapanoke
